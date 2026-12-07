@@ -1,0 +1,58 @@
+/* Emoticonos decorativos: siluetas tintadas con la paleta, en los márgenes, sin tapar el contenido */
+.deco-layer{
+  position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:0;
+  user-select:none;
+}
+.hero > .wrap,
+.subcabecero > .wrap,
+.articulo > .wrap,
+.como-funciona > .wrap,
+#precios > .wrap,
+.final > .wrap,
+.cta-card,
+footer > .wrap{position:relative;z-index:1}
+.cta-card .deco-layer{z-index:0}
+footer{position:relative}
+.deco{
+  position:absolute;
+  left:var(--x,auto);
+  right:var(--rgt,auto);
+  top:var(--y,auto);
+  bottom:var(--b,auto);
+  font-family:"Noto Color Emoji","Apple Color Emoji","Segoe UI Emoji","Twemoji Mozilla",sans-serif;
+  font-style:normal;font-weight:400;line-height:1;
+  pointer-events:none;
+  transform:rotate(var(--rot,0deg));
+  transform-origin:center;
+}
+.deco-sm{font-size:2rem}
+.deco-md{font-size:3.6rem}
+.deco-lg{font-size:7.5rem}
+.deco-tl{top:1rem;left:1rem}
+.deco-tr{top:1rem;right:1rem}
+.deco-bl{bottom:1rem;left:1rem}
+.deco-br{bottom:1rem;right:1rem}
+/* Silueta tintada: gris + sepia, opacidad 0,15–0,30 */
+.deco-brand{filter:grayscale(1) brightness(.62) sepia(1) hue-rotate(-22deg) saturate(4.2) contrast(.9);opacity:.26}
+.deco-night{filter:grayscale(1) brightness(.42) sepia(.55) hue-rotate(185deg) saturate(2.4) contrast(.95);opacity:.22}
+.deco-cream{filter:grayscale(1) brightness(2.15) contrast(.72);opacity:.2}
+.deco-gold{filter:grayscale(1) brightness(.95) sepia(1) hue-rotate(8deg) saturate(3.2) contrast(.92);opacity:.24}
+.deco-float{animation:deco-float 16s ease-in-out infinite}
+.deco-float-b{animation:deco-float 19s ease-in-out 2.5s infinite}
+.deco-float-c{animation:deco-float 22s ease-in-out 5s infinite}
+@keyframes deco-float{
+  0%,100%{transform:rotate(var(--rot,0deg)) translateY(0)}
+  50%{transform:rotate(var(--rot,0deg)) translateY(-7px)}
+}
+@media (max-width:960px){
+  .deco-lg,.deco-desk{display:none}
+  .deco-md{font-size:2.15rem}
+  .deco-sm{font-size:1.35rem}
+  .deco-tl{top:.55rem;left:.55rem}
+  .deco-tr{top:.55rem;right:.55rem}
+  .deco-bl{bottom:.55rem;left:.55rem}
+  .deco-br{bottom:.55rem;right:.55rem}
+}
+@media (prefers-reduced-motion:reduce){
+  .deco-float,.deco-float-b,.deco-float-c{animation:none}
+}
