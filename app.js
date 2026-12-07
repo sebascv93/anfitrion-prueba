@@ -9,9 +9,10 @@
   var st=JSON.parse(localStorage.getItem(KEY)||'null')||{
     step:0, sector:'', otro:'', name:'', town:'', desc:'', wa:'', addr:'', web:'',
     tone:'cercano', phrase:'', schedule:ANF.defaultSchedule(), closedMsg:'',
-    faqs:null, faqSector:'', color:'#C45C26', returnTo:null, created:null
+    faqs:null, faqSector:'', color:'#B4501D', returnTo:null, created:null
   };
   function save(){localStorage.setItem(KEY,JSON.stringify(st));}
+  function icon(n,c){return '<svg class="ico'+(c?' '+c:'')+'" aria-hidden="true" focusable="false"><use href="#i-'+n+'"/></svg>';}
   function $(id){return document.getElementById(id);}
   function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
   function sectorName(){var s=ANF.SECTORS.filter(function(x){return x.id===st.sector;})[0];return s?(s.id==='otro'&&st.otro?st.otro:s.name):'—';}
@@ -29,7 +30,7 @@
     // 1. Sector
     {render:function(){
       return '<h2>¿A qué se dedica tu negocio?</h2><p class="sub">Con el sector te proponemos preguntas frecuentes, frases y datos de ejemplo.</p>'+
-      '<div class="choices">'+ANF.SECTORS.map(function(s){return '<button type="button" class="choice" data-sector="'+s.id+'" aria-pressed="'+(st.sector===s.id)+'"><span class="ico">'+s.icon+'</span><strong>'+s.name+'</strong><span>'+s.help+'</span></button>';}).join('')+'</div>'+
+      '<div class="choices">'+ANF.SECTORS.map(function(s){return '<button type="button" class="choice" data-sector="'+s.id+'" aria-pressed="'+(st.sector===s.id)+'"><span class="ci">'+icon(s.icon)+'</span><strong>'+s.name+'</strong><span class="t">'+s.help+'</span></button>';}).join('')+'</div>'+
       '<div id="otro-box" style="display:'+(st.sector==='otro'?'block':'none')+'"><label for="otro">¿A qué te dedicas?</label><input type="text" id="otro" maxlength="60" placeholder="Por ejemplo, estudio de yoga" value="'+esc(st.otro)+'"></div>';
     },bind:function(){
       document.querySelectorAll('[data-sector]').forEach(function(b){b.onclick=function(){
@@ -53,7 +54,7 @@
     // 3. Tono
     {render:function(){
       return '<h2>¿Cómo quieres que hable tu asistente?</h2><p class="sub">En todos los tonos se presenta como inteligencia artificial.</p>'+
-      '<div class="choices">'+ANF.TONES.map(function(t){return '<button type="button" class="choice" data-tone="'+t.id+'" aria-pressed="'+(st.tone===t.id)+'"><strong>'+t.name+'</strong><span>'+t.when+'</span></button>';}).join('')+'</div>'+
+      '<div class="choices">'+ANF.TONES.map(function(t){return '<button type="button" class="choice" data-tone="'+t.id+'" aria-pressed="'+(st.tone===t.id)+'"><strong>'+t.name+'</strong><span class="t">'+t.when+'</span></button>';}).join('')+'</div>'+
       '<div class="sample" id="sample"></div>'+
       '<label for="phrase">Una frase tuya, si quieres <span class="hint">(opcional)</span></label><input type="text" id="phrase" maxlength="120" placeholder="Por ejemplo: ¡Aquí se viene a desconectar!" value="'+esc(st.phrase)+'">';
     },bind:function(){
@@ -67,20 +68,20 @@
       return '<h2>Horario de atención</h2><p class="sub">Fuera de este horario, el chat lo avisa con amabilidad y ofrece dejar un recado. Hora peninsular española.</p>'+
       '<div class="tools"><button type="button" class="btn btn-ghost btn-small" id="copy-mon">Copiar el lunes a laborables</button><button type="button" class="btn btn-ghost btn-small" id="close-we">Cerrar fin de semana</button></div>'+
       '<div class="days">'+st.schedule.map(function(d,i){
-        return '<div class="day'+(d.open?'':' closed')+'" data-i="'+i+'"><strong>'+ANF.DAYS[i]+'</strong>'+
-        '<label><input type="checkbox" data-k="open" '+(d.open?'checked':'')+'> Abierto</label>'+
-        '<div class="times"><input type="time" data-k="a1" value="'+d.a1+'" step="900" aria-label="'+ANF.DAYS[i]+' apertura">–<input type="time" data-k="a2" value="'+d.a2+'" step="900" aria-label="'+ANF.DAYS[i]+' cierre">'+
-        '<label><input type="checkbox" data-k="split" '+(d.split?'checked':'')+'> Partido</label>'+
-        '<span class="t2" style="display:'+(d.split?'inline-flex':'none')+';gap:6px;align-items:center"><input type="time" data-k="b1" value="'+d.b1+'" step="900" aria-label="'+ANF.DAYS[i]+' tarde apertura">–<input type="time" data-k="b2" value="'+d.b2+'" step="900" aria-label="'+ANF.DAYS[i]+' tarde cierre"></span></div></div>';
+        return '<div class="day'+(d.open?'':' closed')+'" data-i="'+i+'"><div class="dname"><strong>'+ANF.DAYS[i]+'</strong><label class="switch"><input type="checkbox" data-k="open" '+(d.open?'checked':'')+'> Abierto</label></div>'+
+        '<div class="times"><div class="pair"><input type="time" data-k="a1" value="'+d.a1+'" step="900" aria-label="'+ANF.DAYS[i]+' apertura"><span aria-hidden="true">–</span><input type="time" data-k="a2" value="'+d.a2+'" step="900" aria-label="'+ANF.DAYS[i]+' cierre"></div>'+
+        '<label class="switch"><input type="checkbox" data-k="split" '+(d.split?'checked':'')+'> Horario partido</label>'+
+        '<div class="pair t2" style="display:'+(d.split?'flex':'none')+'"><input type="time" data-k="b1" value="'+d.b1+'" step="900" aria-label="'+ANF.DAYS[i]+' tarde apertura"><span aria-hidden="true">–</span><input type="time" data-k="b2" value="'+d.b2+'" step="900" aria-label="'+ANF.DAYS[i]+' tarde cierre"></div></div></div>';
       }).join('')+'</div>'+
       '<label for="closed">Qué decir si estáis cerrados <span class="hint">(opcional)</span></label><input type="text" id="closed" maxlength="200" placeholder="Por ejemplo: En agosto cerramos por vacaciones; puedes dejar tu recado" value="'+esc(st.closedMsg)+'">';
     },bind:function(){
+      function lock(row){var open=row.querySelector('[data-k=open]').checked;row.querySelectorAll('.times input').forEach(function(x){x.disabled=!open;});}
       document.querySelectorAll('.day').forEach(function(row){
-        var i=+row.dataset.i;
+        var i=+row.dataset.i;lock(row);
         row.querySelectorAll('input').forEach(function(inp){inp.onchange=function(){
           var k=inp.dataset.k;st.schedule[i][k]=inp.type==='checkbox'?inp.checked:inp.value;save();
-          if(k==='open')row.classList.toggle('closed',!inp.checked);
-          if(k==='split')row.querySelector('.t2').style.display=inp.checked?'inline-flex':'none';
+          if(k==='open'){row.classList.toggle('closed',!inp.checked);lock(row);}
+          if(k==='split')row.querySelector('.t2').style.display=inp.checked?'flex':'none';
         };});
       });
       $('copy-mon').onclick=function(){for(var i=1;i<5;i++)st.schedule[i]=JSON.parse(JSON.stringify(st.schedule[0]));save();show();};
@@ -131,7 +132,7 @@
     // 7. Revisión
     {render:function(){
       var on=st.faqs.filter(function(f){return f.on;}),ex=on.filter(function(f){return f.ex;}).length;
-      function blk(t,body,step){return '<div class="review-block"><div><h4>'+t+'</h4><p>'+body+'</p></div><button type="button" class="link-btn" data-go="'+step+'">Cambiar</button></div>';}
+      function blk(t,body,step){return '<div class="review-block"><div><h3>'+t+'</h3><p>'+body+'</p></div><button type="button" class="link-btn" data-go="'+step+'">Cambiar</button></div>';}
       var warns=[];if(!st.desc.trim())warns.push('No has escrito descripción: el chat no la mostrará.');if(ex)warns.push(ex+' respuesta(s) siguen siendo dato de ejemplo y se marcarán así en la demo.');if(!st.addr.trim())warns.push('Sin dirección, el asistente no dará indicaciones de cómo llegar (no se la inventará).');
       return '<h2>Revisa tu asistente</h2><p class="sub">Si algo no está bien, pulsa «Cambiar»: volverás aquí sin perder el resto.</p>'+
       blk('Sector',esc(sectorName()),0)+
@@ -153,15 +154,15 @@
       var end=new Date(new Date(st.created).getTime()+7*864e5).toLocaleDateString('es-ES',{day:'numeric',month:'long',year:'numeric'});
       var greet='Hola, gracias por escribir a '+st.name+'.\n\nPara atenderte ahora mismo, abre este chat (es un asistente de inteligencia artificial con nuestros datos):\n'+link+'\n\nSi prefieres, déjanos aquí tu mensaje y te responderemos en nuestro horario de atención.';
       var away='Ahora mismo '+st.name+' está fuera de su horario de atención.\n\nPuedes abrir nuestro chat (un asistente de inteligencia artificial) y te ayudará con la información del negocio:\n'+link+'\n\nTambién puedes dejar aquí un recado y te responderemos cuando volvamos.';
-      $('screen').innerHTML='<h2>Tu asistente ya puede atender</h2><p class="sub">Prueba el chat, pega el saludo en WhatsApp Business y, cuando quieras, activa un plan.</p>'+
+      $('screen').innerHTML='<span class="done-badge">'+icon('check-circle')+'Demo generada</span><h2>Tu asistente ya puede atender</h2><p class="sub">Prueba el chat, pega el saludo en WhatsApp Business y, cuando quieras, activa un plan.</p>'+
       '<div class="ready-grid"><div class="qr" id="qr" aria-label="Código QR del chat"></div><div>'+
       '<strong>Enlace de tu chat de demostración</strong><div class="demo-link"><code id="link">'+esc(link)+'</code></div>'+
-      '<div class="tools"><a class="btn btn-primary btn-small" id="open-chat" href="'+esc(link)+'" target="_blank" rel="noopener">Abrir mi chat</a><button type="button" class="btn btn-ghost btn-small" data-copy="link">Copiar enlace</button></div>'+
+      '<div class="tools"><a class="btn btn-primary btn-small" id="open-chat" href="'+esc(link)+'" target="_blank" rel="noopener">Abrir mi chat '+icon('arrow-right','ico-arrow')+'</a><button type="button" class="btn btn-ghost btn-small" data-copy="link">'+icon('copy')+' Copiar enlace</button></div>'+
       '<p class="note" style="margin-top:10px">Tu prueba gratuita termina el '+end+'. En la versión final el enlace será corto, del tipo <code>…/'+ANF.slug(st.name)+'</code>.</p></div></div>'+
       '<h3 style="margin-top:24px">Texto para el mensaje de bienvenida</h3><div class="copybox"><pre id="greet">'+esc(greet)+'</pre><button type="button" class="btn btn-ghost btn-small" data-copy="greet">Copiar bienvenida</button></div>'+
       '<h3 style="margin-top:20px">Texto para el mensaje de ausencia</h3><div class="copybox"><pre id="away">'+esc(away)+'</pre><button type="button" class="btn btn-ghost btn-small" data-copy="away">Copiar ausencia</button></div>'+
       '<h3 style="margin-top:20px">Cómo activarlo en WhatsApp Business</h3><ol class="howto"><li>Abre la app WhatsApp Business (no la personal).</li><li>Ve a Ajustes → Herramientas para la empresa.</li><li>Activa el mensaje de bienvenida y pega el primer texto. WhatsApp lo envía la primera vez que alguien te escribe o cuando vuelve tras 14 días sin hablar.</li><li>Si quieres, activa también el mensaje de ausencia con el segundo texto, para fuera de tu horario.</li></ol>'+
-      '<div class="tools" style="margin-top:18px"><a class="btn btn-primary" href="index.html#precios">Activar un plan</a><button type="button" class="btn btn-ghost" data-go="6">Editar la configuración</button></div>';
+      '<div class="tools" style="margin-top:18px"><a class="btn btn-primary" href="index.html#precios">Activar un plan '+icon('arrow-right','ico-arrow')+'</a><button type="button" class="btn btn-ghost" data-go="6">Editar la configuración</button></div>';
       try{var qr=qrcode(0,'L');qr.addData(link);qr.make();$('qr').innerHTML=qr.createImgTag(qr.getModuleCount()>80?2:3,8,'Código QR del chat');}catch(e){$('qr').textContent='El enlace es demasiado largo para un QR legible; en la versión final será corto.';}
       document.querySelectorAll('[data-copy]').forEach(function(b){b.onclick=function(){var t=$(b.dataset.copy).textContent;
         (navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(function(){b.textContent='¡Copiado!';},function(){b.textContent='Selecciónalo y cópialo';});};});
@@ -179,15 +180,25 @@
   function makeLink(){return ANF.makeToken(demoConfig()).then(function(t){return chatBase()+'#'+t;});}
 
   function go(i){st.step=Math.max(0,Math.min(7,i));save();show();window.scrollTo(0,0);}
+  function renderSteps(){
+    $('steps').innerHTML=TITLES.map(function(t,i){
+      var cls=i<st.step?'done':i===st.step?'cur':'';
+      return '<li class="'+cls+'"><button type="button" data-s="'+i+'"'+(i===st.step?' aria-current="step"':'')+(i<st.step?'':' tabindex="-1" aria-disabled="true"')+'><span class="n">'+(i<st.step?icon('check'):(i+1))+'</span>'+t+'</button></li>';
+    }).join('');
+    document.querySelectorAll('#steps li.done button').forEach(function(b){b.onclick=function(){go(+b.dataset.s);};});
+  }
   function show(){
     var s=screens[st.step];
     $('err').textContent='';
     $('screen').innerHTML=s.render();s.bind&&s.bind();
-    $('bar').style.width=((st.step+1)/8*100)+'%';
+    $('bar').style.width=((st.step+1)/8*100)+'%';$('pbar').setAttribute('aria-valuenow',st.step+1);
     $('step-label').textContent='Pantalla '+(st.step+1)+' de 8 · '+TITLES[st.step];
     $('nav').style.display=s.hideNav?'none':'flex';
     $('back').style.visibility=st.step===0?'hidden':'visible';
-    $('next').textContent=s.nextLabel||(st.returnTo!=null&&st.step<6?'Guardar y volver a la revisión':'Continuar');
+    $('back').innerHTML=icon('arrow-left')+' Atrás';
+    var nl=s.nextLabel||(st.returnTo!=null&&st.step<6?'Guardar y volver a la revisión':'Continuar');
+    $('next').innerHTML=nl+' '+icon('arrow-right','ico-arrow');
+    renderSteps();
   }
   $('back').onclick=function(){go(st.step-1);};
   $('next').onclick=function(){

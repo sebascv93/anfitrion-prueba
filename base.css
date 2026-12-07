@@ -1,0 +1,108 @@
+/* Anfitrión · sistema de diseño v2 (tokens, fuentes, componentes comunes)
+   Fuentes autoalojadas (SIL OFL): Inter (texto) y Bricolage Grotesque (titulares).
+   Iconos: Phosphor Icons (MIT), como sprite SVG en línea. */
+@font-face{font-family:"Inter";font-style:normal;font-weight:100 900;font-display:swap;src:url(fonts/inter-latin-wght-normal.woff2) format("woff2-variations");}
+@font-face{font-family:"Bricolage Grotesque";font-style:normal;font-weight:200 800;font-display:swap;src:url(fonts/bricolage-grotesque-latin-wght-normal.woff2) format("woff2-variations");}
+
+:root{
+  /* Color */
+  --ink:#16141b; --ink-2:#3f3a48; --muted:#615b6b;
+  --paper:#fbf8f3; --surface:#fff; --sand:#f2eadc;
+  --line:#e8e1d6; --line-2:#d8cebf;
+  --brand:#b4501d; --brand-hover:#9a4315; --brand-soft:#f9eadf; --brand-ink:#7d360f;
+  --night:#17304f; --night-2:#0e2036; --night-soft:#e6edf6;
+  --warn-bg:#fff3cd; --warn-ink:#6b4b00;
+  --ok:#2f6b4f; --danger:#a3261b;
+  /* Tipografía */
+  --font-text:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+  --font-display:"Bricolage Grotesque","Inter",system-ui,sans-serif;
+  /* Escala (razón ≈1.25) */
+  --fs-xs:.8125rem; --fs-sm:.9375rem; --fs-base:1.0625rem; --fs-lg:1.25rem;
+  --fs-h3:1.375rem; --fs-h2:clamp(1.9rem,1.2rem + 2.6vw,3rem); --fs-h1:clamp(2.4rem,1.2rem + 4.2vw,3.9rem);
+  /* Espaciado (base 4) */
+  --s1:.25rem; --s2:.5rem; --s3:.75rem; --s4:1rem; --s5:1.5rem; --s6:2rem; --s7:3rem; --s8:4.5rem; --s9:7rem;
+  /* Forma */
+  --r-sm:10px; --r-md:14px; --r-lg:22px; --r-xl:32px;
+  --shadow-1:0 1px 2px rgba(22,20,27,.06),0 1px 1px rgba(22,20,27,.04);
+  --shadow-2:0 1px 2px rgba(22,20,27,.05),0 8px 24px -8px rgba(22,20,27,.12);
+  --shadow-3:0 2px 4px rgba(22,20,27,.05),0 24px 56px -16px rgba(22,20,27,.22);
+  --ring:0 0 0 3px var(--paper),0 0 0 5px var(--night);
+  --max:1160px; --ease:cubic-bezier(.2,.7,.2,1);
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;scroll-padding-top:88px}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--font-text);font-size:var(--fs-base);line-height:1.6;font-feature-settings:"cv11","ss03";-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+img,svg{max-width:100%}
+h1,h2,h3,h4{font-family:var(--font-display);font-weight:700;margin:0 0 var(--s3);color:var(--ink);text-wrap:balance}
+h1{font-size:var(--fs-h1);line-height:1.02;letter-spacing:-.035em;font-weight:750}
+h2{font-size:var(--fs-h2);line-height:1.08;letter-spacing:-.03em}
+h3{font-size:var(--fs-h3);line-height:1.2;letter-spacing:-.02em}
+h4{font-size:var(--fs-base);letter-spacing:-.01em}
+p{margin:0 0 var(--s4);text-wrap:pretty}
+a{color:var(--brand-ink);text-underline-offset:3px}
+a:hover{color:var(--brand-hover)}
+strong{font-weight:650}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.88em}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 clamp(20px,4vw,32px)}
+.ico{width:1.25em;height:1.25em;fill:currentColor;flex:none;vertical-align:-.22em}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.skip{position:absolute;left:12px;top:-60px;background:var(--ink);color:#fff;padding:10px 16px;border-radius:var(--r-sm);z-index:100;transition:top .15s}
+.skip:focus{top:12px;color:#fff}
+:focus-visible{outline:none;box-shadow:var(--ring);border-radius:8px}
+
+/* Botones */
+.btn{--bg:var(--brand);--fg:#fff;display:inline-flex;align-items:center;justify-content:center;gap:.55em;min-height:48px;padding:.7em 1.35em;border:1px solid transparent;border-radius:999px;background:var(--bg);color:var(--fg);font:600 var(--fs-sm)/1.2 var(--font-text);letter-spacing:-.005em;text-decoration:none;cursor:pointer;box-shadow:var(--shadow-1),inset 0 1px 0 rgba(255,255,255,.18);transition:transform .18s var(--ease),background .18s,box-shadow .18s,border-color .18s,color .18s}
+.btn:hover{background:var(--brand-hover);color:#fff;transform:translateY(-1px);box-shadow:var(--shadow-2),inset 0 1px 0 rgba(255,255,255,.18)}
+.btn:active{transform:translateY(0) scale(.985)}
+.btn .ico{transition:transform .18s var(--ease)}
+.btn:hover .ico-arrow{transform:translateX(3px)}
+.btn-primary{}
+.btn-ghost{--bg:var(--surface);--fg:var(--ink);border-color:var(--line-2);box-shadow:var(--shadow-1)}
+.btn-ghost:hover{background:var(--surface);color:var(--ink);border-color:var(--ink)}
+.btn-dark{--bg:var(--ink);--fg:#fff}
+.btn-dark:hover{background:#2a2733}
+.btn-light{--bg:#fff;--fg:var(--ink)}
+.btn-light:hover{background:var(--sand);color:var(--ink)}
+.btn-small{min-height:40px;padding:.5em 1.05em;font-size:var(--fs-xs)}
+.btn-block{width:100%}
+
+/* Etiquetas */
+.badge{display:inline-flex;align-items:center;gap:.45em;font-size:var(--fs-xs);font-weight:600;letter-spacing:.01em;padding:.35em .85em;border-radius:999px;background:var(--brand-soft);color:var(--brand-ink);border:1px solid rgba(180,80,29,.18)}
+.badge-warn{background:var(--warn-bg);color:var(--warn-ink);border-color:rgba(107,75,0,.18)}
+.badge-night{background:var(--night-soft);color:var(--night);border-color:rgba(23,48,79,.14)}
+.eyebrow{display:block;font-size:var(--fs-xs);font-weight:650;letter-spacing:.12em;text-transform:uppercase;color:var(--brand-ink);margin-bottom:var(--s3)}
+
+/* Formularios */
+label{display:block;font-weight:600;margin:var(--s4) 0 6px;font-size:var(--fs-sm);color:var(--ink)}
+.hint{font-weight:400;color:var(--muted);font-size:var(--fs-xs)}
+input[type=text],input[type=email],input[type=password],input[type=tel],input[type=url],input[type=time],textarea,select{width:100%;min-height:48px;padding:.7em .95em;border:1px solid var(--line-2);border-radius:var(--r-md);font:inherit;font-size:var(--fs-sm);background:var(--surface);color:var(--ink);box-shadow:var(--shadow-1);transition:border-color .15s,box-shadow .15s}
+input:hover,textarea:hover,select:hover{border-color:var(--muted)}
+input:focus,textarea:focus,select:focus{outline:none;border-color:var(--night);box-shadow:0 0 0 4px rgba(23,48,79,.14)}
+input::placeholder,textarea::placeholder{color:#7a7384}
+textarea{min-height:96px;resize:vertical}
+input[type=checkbox]{width:18px;height:18px;accent-color:var(--brand);flex:none}
+.check{display:flex;gap:.65em;align-items:flex-start;font-weight:500;font-size:var(--fs-sm);color:var(--ink-2)}
+.check input{margin-top:.2em}
+.error{color:var(--danger);font-size:var(--fs-sm);font-weight:550;min-height:1.4em;margin-top:var(--s2)}
+.note{font-size:var(--fs-sm);color:var(--muted)}
+.proto-banner{background:var(--ink);color:#e9e5ee;text-align:center;font-size:var(--fs-xs);padding:8px 16px;letter-spacing:.005em}
+.proto-banner strong{color:#fff}
+
+/* Logo: NO modificar (lo gestiona Sebas). Marcador de posición actual. */
+.logo{display:flex;align-items:center;gap:.55em;font-weight:800;font-size:1.15rem;color:var(--ink);text-decoration:none;font-family:var(--font-text);letter-spacing:0}
+.logo-mark{width:30px;height:30px;border-radius:9px 9px 9px 2px;background:linear-gradient(135deg,#c45c26,#1e3a5f);display:grid;place-items:center;color:#fff;font-family:Georgia,"Times New Roman",serif;font-size:1rem;font-weight:400}
+.logo:hover{color:var(--ink)}
+
+/* Cabecera */
+.top{position:sticky;top:0;z-index:40;background:rgba(251,248,243,.82);-webkit-backdrop-filter:saturate(1.4) blur(14px);backdrop-filter:saturate(1.4) blur(14px);border-bottom:1px solid transparent;transition:border-color .2s,box-shadow .2s}
+.top.scrolled{border-color:var(--line);box-shadow:0 8px 24px -16px rgba(22,20,27,.18)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;height:68px;gap:var(--s4)}
+.nav{display:flex;gap:var(--s5);align-items:center}
+.nav a:not(.btn){color:var(--ink-2);text-decoration:none;font-weight:550;font-size:var(--fs-sm);position:relative;padding:6px 2px}
+.nav a:not(.btn)::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;background:var(--brand);transform:scaleX(0);transform-origin:left;transition:transform .25s var(--ease)}
+.nav a:not(.btn):hover{color:var(--ink)}
+.nav a:not(.btn):hover::after{transform:scaleX(1)}
+.menu-btn{display:none;width:44px;height:44px;border-radius:12px;border:1px solid var(--line-2);background:var(--surface);color:var(--ink);cursor:pointer;place-items:center}
+.menu-btn .ico{width:22px;height:22px}
+
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important;scroll-behavior:auto!important}}

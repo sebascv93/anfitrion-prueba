@@ -1,13 +1,13 @@
 /* Anfitrión · datos y utilidades compartidas (sin backend, sin claves) */
 var ANF = (function(){
   var SECTORS = [
-    {id:'casa-rural', name:'Casa rural', help:'Alojamiento rural, cortijos y apartamentos turísticos', icon:'🏡'},
-    {id:'hotel', name:'Hotel', help:'Hoteles pequeños, hostales y pensiones', icon:'🛎️'},
-    {id:'restaurante', name:'Restaurante', help:'Restaurantes, bares, tabernas y cafeterías', icon:'🍽️'},
-    {id:'clinica', name:'Clínica', help:'Fisioterapia, dental, veterinaria, estética', icon:'🩺'},
-    {id:'peluqueria', name:'Peluquería', help:'Peluquerías, barberías y centros de belleza', icon:'✂️'},
-    {id:'taller', name:'Taller', help:'Talleres mecánicos y de reparación', icon:'🔧'},
-    {id:'otro', name:'Otro', help:'Cuéntanos a qué te dedicas', icon:'✨'}
+    {id:'casa-rural', name:'Casa rural', help:'Alojamiento rural, cortijos y apartamentos turísticos', icon:'house'},
+    {id:'hotel', name:'Hotel', help:'Hoteles pequeños, hostales y pensiones', icon:'bed'},
+    {id:'restaurante', name:'Restaurante', help:'Restaurantes, bares, tabernas y cafeterías', icon:'fork-knife'},
+    {id:'clinica', name:'Clínica', help:'Fisioterapia, dental, veterinaria, estética', icon:'stethoscope'},
+    {id:'peluqueria', name:'Peluquería', help:'Peluquerías, barberías y centros de belleza', icon:'scissors'},
+    {id:'taller', name:'Taller', help:'Talleres mecánicos y de reparación', icon:'wrench'},
+    {id:'otro', name:'Otro', help:'Cuéntanos a qué te dedicas', icon:'sparkle'}
   ];
   // Respuestas de ejemplo: se marcan como «dato de ejemplo» hasta que el dueño las cambie.
   var FAQS = {
@@ -66,7 +66,7 @@ var ANF = (function(){
      unknown:'¡Me has pillado! Eso no lo sé y no me lo voy a inventar.', closed:'¡Ahora mismo tenemos la persiana bajada!'}
   ];
   var PALETTE = [
-    {name:'Terracota',hex:'#C45C26'},{name:'Oliva',hex:'#5C6B3A'},{name:'Azul noche',hex:'#1E3A5F'},
+    {name:'Terracota',hex:'#B4501D'},{name:'Oliva',hex:'#5C6B3A'},{name:'Azul noche',hex:'#1E3A5F'},
     {name:'Arenisca',hex:'#C4A574'},{name:'Vino',hex:'#7A2E2E'}
   ];
   var DAYS = ['Lunes','Martes','Miércoles','Jueves','Viernes','Sábado','Domingo'];
@@ -94,9 +94,10 @@ var ANF = (function(){
     return JSON.parse(new TextDecoder().decode(bytes));
   }
   function validHex(h){return /^#[0-9a-fA-F]{6}$/.test(h);}
+  function lum(hex){var f=function(i){var v=parseInt(hex.substr(i,2),16)/255;return v<=.03928?v/12.92:Math.pow((v+.055)/1.055,2.4);};return .2126*f(1)+.7152*f(3)+.0722*f(5);}
   function contrastText(hex){
-    var r=parseInt(hex.substr(1,2),16),g=parseInt(hex.substr(3,2),16),b=parseInt(hex.substr(5,2),16);
-    return (0.299*r+0.587*g+0.114*b)>160?'#1d1a24':'#ffffff';
+    var L=lum(hex),cw=1.05/(L+.05),ci=(L+.05)/(lum('#16141b')+.05);
+    return cw>=ci?'#ffffff':'#16141b';
   }
   function scheduleText(s){
     return s.map(function(d,i){

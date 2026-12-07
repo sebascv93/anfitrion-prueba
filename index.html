@@ -5,17 +5,26 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Anfitrión · Asistente virtual para atender a tus clientes de WhatsApp</title>
 <meta name="description" content="Tu negocio responde en WhatsApp con el saludo automático nativo de WhatsApp Business y un chat web con inteligencia artificial. Pensado para casas rurales, hoteles pequeños y restaurantes.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 rx=%228%22 fill=%22%23c45c26%22/%3E%3Ctext x=%2216%22 y=%2223%22 font-size=%2219%22 text-anchor=%22middle%22 fill=%22white%22 font-family=%22Georgia%22%3EA%3C/text%3E%3C/svg%3E">
 <meta name="robots" content="noindex,nofollow">
-<link rel="stylesheet" href="styles.css">
+<meta name="theme-color" content="#fbf8f3">
+<link rel="preload" href="fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/bricolage-grotesque-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 rx=%228%22 fill=%22%23c45c26%22/%3E%3Ctext x=%2216%22 y=%2223%22 font-size=%2219%22 text-anchor=%22middle%22 fill=%22white%22 font-family=%22Georgia%22%3EA%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="base.css">
+<link rel="stylesheet" href="site.css">
+<script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
-<div class="proto-banner">Prototipo en pruebas. «Anfitrión» es un nombre provisional y el registro es simulado: no se guarda nada fuera de tu navegador.</div>
+<!--SPRITE--><svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><symbol id="i-house" viewBox="0 0 256 256"><path d="M219.31,108.68l-80-80a16,16,0,0,0-22.62,0l-80,80A15.87,15.87,0,0,0,32,120v96a8,8,0,0,0,8,8h64a8,8,0,0,0,8-8V160h32v56a8,8,0,0,0,8,8h64a8,8,0,0,0,8-8V120A15.87,15.87,0,0,0,219.31,108.68ZM208,208H160V152a8,8,0,0,0-8-8H104a8,8,0,0,0-8,8v56H48V120l80-80,80,80Z"/></symbol><symbol id="i-bed" viewBox="0 0 256 256"><path d="M216,72H32V48a8,8,0,0,0-16,0V208a8,8,0,0,0,16,0V176H240v32a8,8,0,0,0,16,0V112A40,40,0,0,0,216,72ZM32,88h72v72H32Zm88,72V88h96a24,24,0,0,1,24,24v48Z"/></symbol><symbol id="i-fork-knife" viewBox="0 0 256 256"><path d="M72,88V40a8,8,0,0,1,16,0V88a8,8,0,0,1-16,0ZM216,40V224a8,8,0,0,1-16,0V176H152a8,8,0,0,1-8-8,268.75,268.75,0,0,1,7.22-56.88c9.78-40.49,28.32-67.63,53.63-78.47A8,8,0,0,1,216,40ZM200,53.9c-32.17,24.57-38.47,84.42-39.7,106.1H200ZM119.89,38.69a8,8,0,1,0-15.78,2.63L112,88.63a32,32,0,0,1-64,0l7.88-47.31a8,8,0,1,0-15.78-2.63l-8,48A8.17,8.17,0,0,0,32,88a48.07,48.07,0,0,0,40,47.32V224a8,8,0,0,0,16,0V135.32A48.07,48.07,0,0,0,128,88a8.17,8.17,0,0,0-.11-1.31Z"/></symbol><symbol id="i-stethoscope" viewBox="0 0 256 256"><path d="M220,160a12,12,0,1,1-12-12A12,12,0,0,1,220,160Zm-4.55,39.29A48.08,48.08,0,0,1,168,240H144a48.05,48.05,0,0,1-48-48V151.49A64,64,0,0,1,40,88V40a8,8,0,0,1,8-8H72a8,8,0,0,1,0,16H56V88a48,48,0,0,0,48.64,48c26.11-.34,47.36-22.25,47.36-48.83V48H136a8,8,0,0,1,0-16h24a8,8,0,0,1,8,8V87.17c0,32.84-24.53,60.29-56,64.31V192a32,32,0,0,0,32,32h24a32.06,32.06,0,0,0,31.22-25,40,40,0,1,1,16.23.27ZM232,160a24,24,0,1,0-24,24A24,24,0,0,0,232,160Z"/></symbol><symbol id="i-scissors" viewBox="0 0 256 256"><path d="M157.73,113.13A8,8,0,0,1,159.82,102L227.48,55.7a8,8,0,0,1,9,13.21l-67.67,46.3a7.92,7.92,0,0,1-4.51,1.4A8,8,0,0,1,157.73,113.13Zm80.87,85.09a8,8,0,0,1-11.12,2.08L136,137.7,93.49,166.78a36,36,0,1,1-9-13.19L121.83,128,84.44,102.41a35.86,35.86,0,1,1,9-13.19l143,97.87A8,8,0,0,1,238.6,198.22ZM80,180a20,20,0,1,0-5.86,14.14A19.85,19.85,0,0,0,80,180ZM74.14,90.13a20,20,0,1,0-28.28,0A19.85,19.85,0,0,0,74.14,90.13Z"/></symbol><symbol id="i-wrench" viewBox="0 0 256 256"><path d="M226.76,69a8,8,0,0,0-12.84-2.88l-40.3,37.19-17.23-3.7-3.7-17.23,37.19-40.3A8,8,0,0,0,187,29.24,72,72,0,0,0,88,96,72.34,72.34,0,0,0,94,124.94L33.79,177c-.15.12-.29.26-.43.39a32,32,0,0,0,45.26,45.26c.13-.13.27-.28.39-.42L131.06,162A72,72,0,0,0,232,96,71.56,71.56,0,0,0,226.76,69ZM160,152a56.14,56.14,0,0,1-27.07-7,8,8,0,0,0-9.92,1.77L67.11,211.51a16,16,0,0,1-22.62-22.62L109.18,133a8,8,0,0,0,1.77-9.93,56,56,0,0,1,58.36-82.31l-31.2,33.81a8,8,0,0,0-1.94,7.1L141.83,108a8,8,0,0,0,6.14,6.14l26.35,5.66a8,8,0,0,0,7.1-1.94l33.81-31.2A56.06,56.06,0,0,1,160,152Z"/></symbol><symbol id="i-check" viewBox="0 0 256 256"><path d="M229.66,77.66l-128,128a8,8,0,0,1-11.32,0l-56-56a8,8,0,0,1,11.32-11.32L96,188.69,218.34,66.34a8,8,0,0,1,11.32,11.32Z"/></symbol><symbol id="i-arrow-right" viewBox="0 0 256 256"><path d="M221.66,133.66l-72,72a8,8,0,0,1-11.32-11.32L196.69,136H40a8,8,0,0,1,0-16H196.69L138.34,61.66a8,8,0,0,1,11.32-11.32l72,72A8,8,0,0,1,221.66,133.66Z"/></symbol><symbol id="i-arrow-left" viewBox="0 0 256 256"><path d="M224,128a8,8,0,0,1-8,8H59.31l58.35,58.34a8,8,0,0,1-11.32,11.32l-72-72a8,8,0,0,1,0-11.32l72-72a8,8,0,0,1,11.32,11.32L59.31,120H216A8,8,0,0,1,224,128Z"/></symbol><symbol id="i-chat-circle" viewBox="0 0 256 256"><path d="M128,24A104,104,0,0,0,36.18,176.88L24.83,210.93a16,16,0,0,0,20.24,20.24l34.05-11.35A104,104,0,1,0,128,24Zm0,192a87.87,87.87,0,0,1-44.06-11.81,8,8,0,0,0-6.54-.67L40,216,52.47,178.6a8,8,0,0,0-.66-6.54A88,88,0,1,1,128,216Z"/></symbol><symbol id="i-chat-teardrop" viewBox="0 0 256 256"><path d="M132,24A100.11,100.11,0,0,0,32,124v84a16,16,0,0,0,16,16h84a100,100,0,0,0,0-200Zm0,184H48V124a84,84,0,1,1,84,84Z"/></symbol><symbol id="i-qr-code" viewBox="0 0 256 256"><path d="M104,40H56A16,16,0,0,0,40,56v48a16,16,0,0,0,16,16h48a16,16,0,0,0,16-16V56A16,16,0,0,0,104,40Zm0,64H56V56h48v48Zm0,32H56a16,16,0,0,0-16,16v48a16,16,0,0,0,16,16h48a16,16,0,0,0,16-16V152A16,16,0,0,0,104,136Zm0,64H56V152h48v48ZM200,40H152a16,16,0,0,0-16,16v48a16,16,0,0,0,16,16h48a16,16,0,0,0,16-16V56A16,16,0,0,0,200,40Zm0,64H152V56h48v48Zm-64,72V144a8,8,0,0,1,16,0v32a8,8,0,0,1-16,0Zm80-16a8,8,0,0,1-8,8H184v40a8,8,0,0,1-8,8H144a8,8,0,0,1,0-16h24V144a8,8,0,0,1,16,0v8h24A8,8,0,0,1,216,160Zm0,32v16a8,8,0,0,1-16,0V192a8,8,0,0,1,16,0Z"/></symbol><symbol id="i-clock" viewBox="0 0 256 256"><path d="M128,24A104,104,0,1,0,232,128,104.11,104.11,0,0,0,128,24Zm0,192a88,88,0,1,1,88-88A88.1,88.1,0,0,1,128,216Zm64-88a8,8,0,0,1-8,8H128a8,8,0,0,1-8-8V72a8,8,0,0,1,16,0v48h48A8,8,0,0,1,192,128Z"/></symbol><symbol id="i-shield-check" viewBox="0 0 256 256"><path d="M208,40H48A16,16,0,0,0,32,56v56c0,52.72,25.52,84.67,46.93,102.19,23.06,18.86,46,25.26,47,25.53a8,8,0,0,0,4.2,0c1-.27,23.91-6.67,47-25.53C198.48,196.67,224,164.72,224,112V56A16,16,0,0,0,208,40Zm0,72c0,37.07-13.66,67.16-40.6,89.42A129.3,129.3,0,0,1,128,223.62a128.25,128.25,0,0,1-38.92-21.81C61.82,179.51,48,149.3,48,112l0-56,160,0ZM82.34,141.66a8,8,0,0,1,11.32-11.32L112,148.69l50.34-50.35a8,8,0,0,1,11.32,11.32l-56,56a8,8,0,0,1-11.32,0Z"/></symbol><symbol id="i-globe" viewBox="0 0 256 256"><path d="M128,24h0A104,104,0,1,0,232,128,104.12,104.12,0,0,0,128,24Zm88,104a87.61,87.61,0,0,1-3.33,24H174.16a157.44,157.44,0,0,0,0-48h38.51A87.61,87.61,0,0,1,216,128ZM102,168H154a115.11,115.11,0,0,1-26,45A115.27,115.27,0,0,1,102,168Zm-3.9-16a140.84,140.84,0,0,1,0-48h59.88a140.84,140.84,0,0,1,0,48ZM40,128a87.61,87.61,0,0,1,3.33-24H81.84a157.44,157.44,0,0,0,0,48H43.33A87.61,87.61,0,0,1,40,128ZM154,88H102a115.11,115.11,0,0,1,26-45A115.27,115.27,0,0,1,154,88Zm52.33,0H170.71a135.28,135.28,0,0,0-22.3-45.6A88.29,88.29,0,0,1,206.37,88ZM107.59,42.4A135.28,135.28,0,0,0,85.29,88H49.63A88.29,88.29,0,0,1,107.59,42.4ZM49.63,168H85.29a135.28,135.28,0,0,0,22.3,45.6A88.29,88.29,0,0,1,49.63,168Zm98.78,45.6a135.28,135.28,0,0,0,22.3-45.6h35.66A88.29,88.29,0,0,1,148.41,213.6Z"/></symbol><symbol id="i-lock" viewBox="0 0 256 256"><path d="M208,80H176V56a48,48,0,0,0-96,0V80H48A16,16,0,0,0,32,96V208a16,16,0,0,0,16,16H208a16,16,0,0,0,16-16V96A16,16,0,0,0,208,80ZM96,56a32,32,0,0,1,64,0V80H96ZM208,208H48V96H208V208Zm-68-56a12,12,0,1,1-12-12A12,12,0,0,1,140,152Z"/></symbol><symbol id="i-list" viewBox="0 0 256 256"><path d="M224,128a8,8,0,0,1-8,8H40a8,8,0,0,1,0-16H216A8,8,0,0,1,224,128ZM40,72H216a8,8,0,0,0,0-16H40a8,8,0,0,0,0,16ZM216,184H40a8,8,0,0,0,0,16H216a8,8,0,0,0,0-16Z"/></symbol><symbol id="i-x" viewBox="0 0 256 256"><path d="M205.66,194.34a8,8,0,0,1-11.32,11.32L128,139.31,61.66,205.66a8,8,0,0,1-11.32-11.32L116.69,128,50.34,61.66A8,8,0,0,1,61.66,50.34L128,116.69l66.34-66.35a8,8,0,0,1,11.32,11.32L139.31,128Z"/></symbol><symbol id="i-caret-down" viewBox="0 0 256 256"><path d="M213.66,101.66l-80,80a8,8,0,0,1-11.32,0l-80-80A8,8,0,0,1,53.66,90.34L128,164.69l74.34-74.35a8,8,0,0,1,11.32,11.32Z"/></symbol><symbol id="i-sparkle" viewBox="0 0 256 256"><path d="M197.58,129.06,146,110l-19-51.62a15.92,15.92,0,0,0-29.88,0L78,110l-51.62,19a15.92,15.92,0,0,0,0,29.88L78,178l19,51.62a15.92,15.92,0,0,0,29.88,0L146,178l51.62-19a15.92,15.92,0,0,0,0-29.88ZM137,164.22a8,8,0,0,0-4.74,4.74L112,223.85,91.78,169A8,8,0,0,0,87,164.22L32.15,144,87,123.78A8,8,0,0,0,91.78,119L112,64.15,132.22,119a8,8,0,0,0,4.74,4.74L191.85,144ZM144,40a8,8,0,0,1,8-8h16V16a8,8,0,0,1,16,0V32h16a8,8,0,0,1,0,16H184V64a8,8,0,0,1-16,0V48H152A8,8,0,0,1,144,40ZM248,88a8,8,0,0,1-8,8h-8v8a8,8,0,0,1-16,0V96h-8a8,8,0,0,1,0-16h8V72a8,8,0,0,1,16,0v8h8A8,8,0,0,1,248,88Z"/></symbol><symbol id="i-robot" viewBox="0 0 256 256"><path d="M200,48H136V16a8,8,0,0,0-16,0V48H56A32,32,0,0,0,24,80V192a32,32,0,0,0,32,32H200a32,32,0,0,0,32-32V80A32,32,0,0,0,200,48Zm16,144a16,16,0,0,1-16,16H56a16,16,0,0,1-16-16V80A16,16,0,0,1,56,64H200a16,16,0,0,1,16,16Zm-52-56H92a28,28,0,0,0,0,56h72a28,28,0,0,0,0-56Zm-24,16v24H116V152ZM80,164a12,12,0,0,1,12-12h8v24H92A12,12,0,0,1,80,164Zm84,12h-8V152h8a12,12,0,0,1,0,24ZM72,108a12,12,0,1,1,12,12A12,12,0,0,1,72,108Zm88,0a12,12,0,1,1,12,12A12,12,0,0,1,160,108Z"/></symbol><symbol id="i-link" viewBox="0 0 256 256"><path d="M240,88.23a54.43,54.43,0,0,1-16,37L189.25,160a54.27,54.27,0,0,1-38.63,16h-.05A54.63,54.63,0,0,1,96,119.84a8,8,0,0,1,16,.45A38.62,38.62,0,0,0,150.58,160h0a38.39,38.39,0,0,0,27.31-11.31l34.75-34.75a38.63,38.63,0,0,0-54.63-54.63l-11,11A8,8,0,0,1,135.7,59l11-11A54.65,54.65,0,0,1,224,48,54.86,54.86,0,0,1,240,88.23ZM109,185.66l-11,11A38.41,38.41,0,0,1,70.6,208h0a38.63,38.63,0,0,1-27.29-65.94L78,107.31A38.63,38.63,0,0,1,144,135.71a8,8,0,0,0,16,.45A54.86,54.86,0,0,0,144,96a54.65,54.65,0,0,0-77.27,0L32,130.75A54.62,54.62,0,0,0,70.56,224h0a54.28,54.28,0,0,0,38.64-16l11-11A8,8,0,0,0,109,185.66Z"/></symbol><symbol id="i-copy" viewBox="0 0 256 256"><path d="M216,32H88a8,8,0,0,0-8,8V80H40a8,8,0,0,0-8,8V216a8,8,0,0,0,8,8H168a8,8,0,0,0,8-8V176h40a8,8,0,0,0,8-8V40A8,8,0,0,0,216,32ZM160,208H48V96H160Zm48-48H176V88a8,8,0,0,0-8-8H96V48H208Z"/></symbol><symbol id="i-map-pin" viewBox="0 0 256 256"><path d="M128,64a40,40,0,1,0,40,40A40,40,0,0,0,128,64Zm0,64a24,24,0,1,1,24-24A24,24,0,0,1,128,128Zm0-112a88.1,88.1,0,0,0-88,88c0,31.4,14.51,64.68,42,96.25a254.19,254.19,0,0,0,41.45,38.3,8,8,0,0,0,9.18,0A254.19,254.19,0,0,0,174,200.25c27.45-31.57,42-64.85,42-96.25A88.1,88.1,0,0,0,128,16Zm0,206c-16.53-13-72-60.75-72-118a72,72,0,0,1,144,0C200,161.23,144.53,209,128,222Z"/></symbol><symbol id="i-envelope" viewBox="0 0 256 256"><path d="M224,48H32a8,8,0,0,0-8,8V192a16,16,0,0,0,16,16H216a16,16,0,0,0,16-16V56A8,8,0,0,0,224,48Zm-96,85.15L52.57,64H203.43ZM98.71,128,40,181.81V74.19Zm11.84,10.85,12,11.05a8,8,0,0,0,10.82,0l12-11.05,58,53.15H52.57ZM157.29,128,216,74.18V181.82Z"/></symbol><symbol id="i-plus" viewBox="0 0 256 256"><path d="M224,128a8,8,0,0,1-8,8H136v80a8,8,0,0,1-16,0V136H40a8,8,0,0,1,0-16h80V40a8,8,0,0,1,16,0v80h80A8,8,0,0,1,224,128Z"/></symbol><symbol id="i-trash" viewBox="0 0 256 256"><path d="M216,48H176V40a24,24,0,0,0-24-24H104A24,24,0,0,0,80,40v8H40a8,8,0,0,0,0,16h8V208a16,16,0,0,0,16,16H192a16,16,0,0,0,16-16V64h8a8,8,0,0,0,0-16ZM96,40a8,8,0,0,1,8-8h48a8,8,0,0,1,8,8v8H96Zm96,168H64V64H192ZM112,104v64a8,8,0,0,1-16,0V104a8,8,0,0,1,16,0Zm48,0v64a8,8,0,0,1-16,0V104a8,8,0,0,1,16,0Z"/></symbol><symbol id="i-moon" viewBox="0 0 256 256"><path d="M233.54,142.23a8,8,0,0,0-8-2,88.08,88.08,0,0,1-109.8-109.8,8,8,0,0,0-10-10,104.84,104.84,0,0,0-52.91,37A104,104,0,0,0,136,224a103.09,103.09,0,0,0,62.52-20.88,104.84,104.84,0,0,0,37-52.91A8,8,0,0,0,233.54,142.23ZM188.9,190.34A88,88,0,0,1,65.66,67.11a89,89,0,0,1,31.4-26A106,106,0,0,0,96,56,104.11,104.11,0,0,0,200,160a106,106,0,0,0,14.92-1.06A89,89,0,0,1,188.9,190.34Z"/></symbol><symbol id="i-paper-plane-tilt" viewBox="0 0 256 256"><path d="M227.32,28.68a16,16,0,0,0-15.66-4.08l-.15,0L19.57,82.84a16,16,0,0,0-2.49,29.8L102,154l41.3,84.87A15.86,15.86,0,0,0,157.74,248q.69,0,1.38-.06a15.88,15.88,0,0,0,14-11.51l58.2-191.94c0-.05,0-.1,0-.15A16,16,0,0,0,227.32,28.68ZM157.83,231.85l-.05.14,0-.07-40.06-82.3,48-48a8,8,0,0,0-11.31-11.31l-48,48L24.08,98.25l-.07,0,.14,0L216,40Z"/></symbol><symbol id="i-check-circle" viewBox="0 0 256 256"><path d="M173.66,98.34a8,8,0,0,1,0,11.32l-56,56a8,8,0,0,1-11.32,0l-24-24a8,8,0,0,1,11.32-11.32L112,148.69l50.34-50.35A8,8,0,0,1,173.66,98.34ZM232,128A104,104,0,1,1,128,24,104.11,104.11,0,0,1,232,128Zm-16,0a88,88,0,1,0-88,88A88.1,88.1,0,0,0,216,128Z"/></symbol><symbol id="i-info" viewBox="0 0 256 256"><path d="M128,24A104,104,0,1,0,232,128,104.11,104.11,0,0,0,128,24Zm0,192a88,88,0,1,1,88-88A88.1,88.1,0,0,1,128,216Zm16-40a8,8,0,0,1-8,8,16,16,0,0,1-16-16V128a8,8,0,0,1,0-16,16,16,0,0,1,16,16v40A8,8,0,0,1,144,176ZM112,84a12,12,0,1,1,12,12A12,12,0,0,1,112,84Z"/></symbol><symbol id="i-warning" viewBox="0 0 256 256"><path d="M236.8,188.09,149.35,36.22h0a24.76,24.76,0,0,0-42.7,0L19.2,188.09a23.51,23.51,0,0,0,0,23.72A24.35,24.35,0,0,0,40.55,224h174.9a24.35,24.35,0,0,0,21.33-12.19A23.51,23.51,0,0,0,236.8,188.09ZM222.93,203.8a8.5,8.5,0,0,1-7.48,4.2H40.55a8.5,8.5,0,0,1-7.48-4.2,7.59,7.59,0,0,1,0-7.72L120.52,44.21a8.75,8.75,0,0,1,15,0l87.45,151.87A7.59,7.59,0,0,1,222.93,203.8ZM120,144V104a8,8,0,0,1,16,0v40a8,8,0,0,1-16,0Zm20,36a12,12,0,1,1-12-12A12,12,0,0,1,140,180Z"/></symbol><symbol id="i-device-mobile" viewBox="0 0 256 256"><path d="M176,16H80A24,24,0,0,0,56,40V216a24,24,0,0,0,24,24h96a24,24,0,0,0,24-24V40A24,24,0,0,0,176,16ZM72,64H184V192H72Zm8-32h96a8,8,0,0,1,8,8v8H72V40A8,8,0,0,1,80,32Zm96,192H80a8,8,0,0,1-8-8v-8H184v8A8,8,0,0,1,176,224Z"/></symbol><symbol id="i-lightning" viewBox="0 0 256 256"><path d="M215.79,118.17a8,8,0,0,0-5-5.66L153.18,90.9l14.66-73.33a8,8,0,0,0-13.69-7l-112,120a8,8,0,0,0,3,13l57.63,21.61L88.16,238.43a8,8,0,0,0,13.69,7l112-120A8,8,0,0,0,215.79,118.17ZM109.37,214l10.47-52.38a8,8,0,0,0-5-9.06L62,132.71l84.62-90.66L136.16,94.43a8,8,0,0,0,5,9.06l52.8,19.8Z"/></symbol><symbol id="i-calendar" viewBox="0 0 256 256"><path d="M208,32H184V24a8,8,0,0,0-16,0v8H88V24a8,8,0,0,0-16,0v8H48A16,16,0,0,0,32,48V208a16,16,0,0,0,16,16H208a16,16,0,0,0,16-16V48A16,16,0,0,0,208,32ZM72,48v8a8,8,0,0,0,16,0V48h80v8a8,8,0,0,0,16,0V48h24V80H48V48ZM208,208H48V96H208V208Zm-96-88v64a8,8,0,0,1-16,0V132.94l-4.42,2.22a8,8,0,0,1-7.16-14.32l16-8A8,8,0,0,1,112,120Zm59.16,30.45L152,176h16a8,8,0,0,1,0,16H136a8,8,0,0,1-6.4-12.8l28.78-38.37A8,8,0,1,0,145.07,132a8,8,0,1,1-13.85-8A24,24,0,0,1,176,136,23.76,23.76,0,0,1,171.16,150.45Z"/></symbol><symbol id="i-translate" viewBox="0 0 256 256"><path d="M247.15,212.42l-56-112a8,8,0,0,0-14.31,0l-21.71,43.43A88,88,0,0,1,108,126.93,103.65,103.65,0,0,0,135.69,64H160a8,8,0,0,0,0-16H104V32a8,8,0,0,0-16,0V48H32a8,8,0,0,0,0,16h87.63A87.76,87.76,0,0,1,96,116.35a87.74,87.74,0,0,1-19-31,8,8,0,1,0-15.08,5.34A103.63,103.63,0,0,0,84,127a87.55,87.55,0,0,1-52,17,8,8,0,0,0,0,16,103.46,103.46,0,0,0,64-22.08,104.18,104.18,0,0,0,51.44,21.31l-26.6,53.19a8,8,0,0,0,14.31,7.16L148.94,192h70.11l13.79,27.58A8,8,0,0,0,240,224a8,8,0,0,0,7.15-11.58ZM156.94,176,184,121.89,211.05,176Z"/></symbol><symbol id="i-users" viewBox="0 0 256 256"><path d="M117.25,157.92a60,60,0,1,0-66.5,0A95.83,95.83,0,0,0,3.53,195.63a8,8,0,1,0,13.4,8.74,80,80,0,0,1,134.14,0,8,8,0,0,0,13.4-8.74A95.83,95.83,0,0,0,117.25,157.92ZM40,108a44,44,0,1,1,44,44A44.05,44.05,0,0,1,40,108Zm210.14,98.7a8,8,0,0,1-11.07-2.33A79.83,79.83,0,0,0,172,168a8,8,0,0,1,0-16,44,44,0,1,0-16.34-84.87,8,8,0,1,1-5.94-14.85,60,60,0,0,1,55.53,105.64,95.83,95.83,0,0,1,47.22,37.71A8,8,0,0,1,250.14,206.7Z"/></symbol><symbol id="i-quotes" viewBox="0 0 256 256"><path d="M100,56H40A16,16,0,0,0,24,72v64a16,16,0,0,0,16,16h60v8a32,32,0,0,1-32,32,8,8,0,0,0,0,16,48.05,48.05,0,0,0,48-48V72A16,16,0,0,0,100,56Zm0,80H40V72h60ZM216,56H156a16,16,0,0,0-16,16v64a16,16,0,0,0,16,16h60v8a32,32,0,0,1-32,32,8,8,0,0,0,0,16,48.05,48.05,0,0,0,48-48V72A16,16,0,0,0,216,56Zm0,80H156V72h60Z"/></symbol><symbol id="i-seal-check" viewBox="0 0 256 256"><path d="M225.86,102.82c-3.77-3.94-7.67-8-9.14-11.57-1.36-3.27-1.44-8.69-1.52-13.94-.15-9.76-.31-20.82-8-28.51s-18.75-7.85-28.51-8c-5.25-.08-10.67-.16-13.94-1.52-3.56-1.47-7.63-5.37-11.57-9.14C146.28,23.51,138.44,16,128,16s-18.27,7.51-25.18,14.14c-3.94,3.77-8,7.67-11.57,9.14C88,40.64,82.56,40.72,77.31,40.8c-9.76.15-20.82.31-28.51,8S41,67.55,40.8,77.31c-.08,5.25-.16,10.67-1.52,13.94-1.47,3.56-5.37,7.63-9.14,11.57C23.51,109.72,16,117.56,16,128s7.51,18.27,14.14,25.18c3.77,3.94,7.67,8,9.14,11.57,1.36,3.27,1.44,8.69,1.52,13.94.15,9.76.31,20.82,8,28.51s18.75,7.85,28.51,8c5.25.08,10.67.16,13.94,1.52,3.56,1.47,7.63,5.37,11.57,9.14C109.72,232.49,117.56,240,128,240s18.27-7.51,25.18-14.14c3.94-3.77,8-7.67,11.57-9.14,3.27-1.36,8.69-1.44,13.94-1.52,9.76-.15,20.82-.31,28.51-8s7.85-18.75,8-28.51c.08-5.25.16-10.67,1.52-13.94,1.47-3.56,5.37-7.63,9.14-11.57C232.49,146.28,240,138.44,240,128S232.49,109.73,225.86,102.82Zm-11.55,39.29c-4.79,5-9.75,10.17-12.38,16.52-2.52,6.1-2.63,13.07-2.73,19.82-.1,7-.21,14.33-3.32,17.43s-10.39,3.22-17.43,3.32c-6.75.1-13.72.21-19.82,2.73-6.35,2.63-11.52,7.59-16.52,12.38S132,224,128,224s-9.15-4.92-14.11-9.69-10.17-9.75-16.52-12.38c-6.1-2.52-13.07-2.63-19.82-2.73-7-.1-14.33-.21-17.43-3.32s-3.22-10.39-3.32-17.43c-.1-6.75-.21-13.72-2.73-19.82-2.63-6.35-7.59-11.52-12.38-16.52S32,132,32,128s4.92-9.15,9.69-14.11,9.75-10.17,12.38-16.52c2.52-6.1,2.63-13.07,2.73-19.82.1-7,.21-14.33,3.32-17.43S70.51,56.9,77.55,56.8c6.75-.1,13.72-.21,19.82-2.73,6.35-2.63,11.52-7.59,16.52-12.38S124,32,128,32s9.15,4.92,14.11,9.69,10.17,9.75,16.52,12.38c6.1,2.52,13.07,2.63,19.82,2.73,7,.1,14.33.21,17.43,3.32s3.22,10.39,3.32,17.43c.1,6.75.21,13.72,2.73,19.82,2.63,6.35,7.59,11.52,12.38,16.52S224,124,224,128,219.08,137.15,214.31,142.11ZM173.66,98.34a8,8,0,0,1,0,11.32l-56,56a8,8,0,0,1-11.32,0l-24-24a8,8,0,0,1,11.32-11.32L112,148.69l50.34-50.35A8,8,0,0,1,173.66,98.34Z"/></symbol><symbol id="i-hand-waving" viewBox="0 0 256 256"><path d="M220.17,100,202.86,70a28,28,0,0,0-38.24-10.25,27.69,27.69,0,0,0-9,8.34L138.2,38a28,28,0,0,0-48.48,0A28,28,0,0,0,48.15,74l1.59,2.76A27.67,27.67,0,0,0,38,80.41a28,28,0,0,0-10.24,38.25l40,69.32a87.47,87.47,0,0,0,53.43,41,88.56,88.56,0,0,0,22.92,3,88,88,0,0,0,76.06-132Zm-6.66,62.64A72,72,0,0,1,81.62,180l-40-69.32a12,12,0,0,1,20.78-12L81.63,132a8,8,0,1,0,13.85-8L62,66A12,12,0,1,1,82.78,54L114,108a8,8,0,1,0,13.85-8L103.57,58h0a12,12,0,1,1,20.78-12l33.42,57.9a48,48,0,0,0-5.54,60.6,8,8,0,0,0,13.24-9A32,32,0,0,1,172.78,112a8,8,0,0,0,2.13-10.4L168.23,90A12,12,0,1,1,189,78l17.31,30A71.56,71.56,0,0,1,213.51,162.62ZM184.25,31.71A8,8,0,0,1,194,26a59.62,59.62,0,0,1,36.53,28l.33.57a8,8,0,1,1-13.85,8l-.33-.57a43.67,43.67,0,0,0-26.8-20.5A8,8,0,0,1,184.25,31.71ZM80.89,237a8,8,0,0,1-11.23,1.33A119.56,119.56,0,0,1,40.06,204a8,8,0,0,1,13.86-8,103.67,103.67,0,0,0,25.64,29.72A8,8,0,0,1,80.89,237Z"/></symbol><symbol id="i-sliders" viewBox="0 0 256 256"><path d="M64,105V40a8,8,0,0,0-16,0v65a32,32,0,0,0,0,62v49a8,8,0,0,0,16,0V167a32,32,0,0,0,0-62Zm-8,47a16,16,0,1,1,16-16A16,16,0,0,1,56,152Zm80-95V40a8,8,0,0,0-16,0V57a32,32,0,0,0,0,62v97a8,8,0,0,0,16,0V119a32,32,0,0,0,0-62Zm-8,47a16,16,0,1,1,16-16A16,16,0,0,1,128,104Zm104,64a32.06,32.06,0,0,0-24-31V40a8,8,0,0,0-16,0v97a32,32,0,0,0,0,62v17a8,8,0,0,0,16,0V199A32.06,32.06,0,0,0,232,168Zm-32,16a16,16,0,1,1,16-16A16,16,0,0,1,200,184Z"/></symbol><symbol id="i-palette" viewBox="0 0 256 256"><path d="M200.77,53.89A103.27,103.27,0,0,0,128,24h-1.07A104,104,0,0,0,24,128c0,43,26.58,79.06,69.36,94.17A32,32,0,0,0,136,192a16,16,0,0,1,16-16h46.21a31.81,31.81,0,0,0,31.2-24.88,104.43,104.43,0,0,0,2.59-24A103.28,103.28,0,0,0,200.77,53.89Zm13,93.71A15.89,15.89,0,0,1,198.21,160H152a32,32,0,0,0-32,32,16,16,0,0,1-21.31,15.07C62.49,194.3,40,164,40,128a88,88,0,0,1,87.09-88h.9a88.35,88.35,0,0,1,88,87.25A88.86,88.86,0,0,1,213.81,147.6ZM140,76a12,12,0,1,1-12-12A12,12,0,0,1,140,76ZM96,100A12,12,0,1,1,84,88,12,12,0,0,1,96,100Zm0,56a12,12,0,1,1-12-12A12,12,0,0,1,96,156Zm88-56a12,12,0,1,1-12-12A12,12,0,0,1,184,100Z"/></symbol><symbol id="i-pencil" viewBox="0 0 256 256"><path d="M227.31,73.37,182.63,28.68a16,16,0,0,0-22.63,0L36.69,152A15.86,15.86,0,0,0,32,163.31V208a16,16,0,0,0,16,16H92.69A15.86,15.86,0,0,0,104,219.31L227.31,96a16,16,0,0,0,0-22.63ZM51.31,160,136,75.31,152.69,92,68,176.68ZM48,179.31,76.69,208H48Zm48,25.38L79.31,188,164,103.31,180.69,120Zm96-96L147.31,64l24-24L216,84.68Z"/></symbol><symbol id="i-cookie" viewBox="0 0 256 256"><path d="M164.49,163.51a12,12,0,1,1-17,0A12,12,0,0,1,164.49,163.51Zm-81-8a12,12,0,1,0,17,0A12,12,0,0,0,83.51,155.51Zm9-39a12,12,0,1,0-17,0A12,12,0,0,0,92.49,116.49Zm48-1a12,12,0,1,0,0,17A12,12,0,0,0,140.49,115.51ZM232,128A104,104,0,1,1,128,24a8,8,0,0,1,8,8,40,40,0,0,0,40,40,8,8,0,0,1,8,8,40,40,0,0,0,40,40A8,8,0,0,1,232,128Zm-16.31,7.39A56.13,56.13,0,0,1,168.5,87.5a56.13,56.13,0,0,1-47.89-47.19,88,88,0,1,0,95.08,95.08Z"/></symbol><symbol id="i-file-text" viewBox="0 0 256 256"><path d="M213.66,82.34l-56-56A8,8,0,0,0,152,24H56A16,16,0,0,0,40,40V216a16,16,0,0,0,16,16H200a16,16,0,0,0,16-16V88A8,8,0,0,0,213.66,82.34ZM160,51.31,188.69,80H160ZM200,216H56V40h88V88a8,8,0,0,0,8,8h48V216Zm-32-80a8,8,0,0,1-8,8H96a8,8,0,0,1,0-16h64A8,8,0,0,1,168,136Zm0,32a8,8,0,0,1-8,8H96a8,8,0,0,1,0-16h64A8,8,0,0,1,168,168Z"/></symbol><symbol id="i-scales" viewBox="0 0 256 256"><path d="M239.43,133l-32-80h0a8,8,0,0,0-9.16-4.84L136,62V40a8,8,0,0,0-16,0V65.58L54.26,80.19A8,8,0,0,0,48.57,85h0v.06L16.57,165a7.92,7.92,0,0,0-.57,3c0,23.31,24.54,32,40,32s40-8.69,40-32a7.92,7.92,0,0,0-.57-3L66.92,93.77,120,82V208H104a8,8,0,0,0,0,16h48a8,8,0,0,0,0-16H136V78.42L187,67.1,160.57,133a7.92,7.92,0,0,0-.57,3c0,23.31,24.54,32,40,32s40-8.69,40-32A7.92,7.92,0,0,0,239.43,133ZM56,184c-7.53,0-22.76-3.61-23.93-14.64L56,109.54l23.93,59.82C78.76,180.39,63.53,184,56,184Zm144-32c-7.53,0-22.76-3.61-23.93-14.64L200,77.54l23.93,59.82C222.76,148.39,207.53,152,200,152Z"/></symbol><symbol id="i-storefront" viewBox="0 0 256 256"><path d="M232,96a7.89,7.89,0,0,0-.3-2.2L217.35,43.6A16.07,16.07,0,0,0,202,32H54A16.07,16.07,0,0,0,38.65,43.6L24.31,93.8A7.89,7.89,0,0,0,24,96h0v16a40,40,0,0,0,16,32v72a8,8,0,0,0,8,8H208a8,8,0,0,0,8-8V144a40,40,0,0,0,16-32V96ZM54,48H202l11.42,40H42.61Zm50,56h48v8a24,24,0,0,1-48,0Zm-16,0v8a24,24,0,0,1-35.12,21.26,7.88,7.88,0,0,0-1.82-1.06A24,24,0,0,1,40,112v-8ZM200,208H56V151.2a40.57,40.57,0,0,0,8,.8,40,40,0,0,0,32-16,40,40,0,0,0,64,0,40,40,0,0,0,32,16,40.57,40.57,0,0,0,8-.8Zm4.93-75.8a8.08,8.08,0,0,0-1.8,1.05A24,24,0,0,1,168,112v-8h48v8A24,24,0,0,1,204.93,132.2Z"/></symbol><symbol id="i-mountains" viewBox="0 0 256 256"><path d="M164,80a28,28,0,1,0-28-28A28,28,0,0,0,164,80Zm0-40a12,12,0,1,1-12,12A12,12,0,0,1,164,40Zm90.88,155.92-54.56-92.08A15.87,15.87,0,0,0,186.55,96h0a15.85,15.85,0,0,0-13.76,7.84L146.63,148l-44.84-76.1a16,16,0,0,0-27.58,0L1.11,195.94A8,8,0,0,0,8,208H248a8,8,0,0,0,6.88-12.08ZM88,80l23.57,40H64.43ZM22,192l33-56h66l18.74,31.8,0,0L154,192Zm150.57,0-16.66-28.28L186.55,112,234,192Z"/></symbol><symbol id="i-minus" viewBox="0 0 256 256"><path d="M224,128a8,8,0,0,1-8,8H40a8,8,0,0,1,0-16H216A8,8,0,0,1,224,128Z"/></symbol></svg><!--/SPRITE-->
+<a class="skip" href="#contenido">Saltar al contenido</a>
+<aside class="proto-banner" aria-label="Aviso del prototipo"><strong>Prototipo en pruebas.</strong> «Anfitrión» es un nombre provisional y el registro es simulado: no se guarda nada fuera de tu navegador.</aside>
 
-<header class="top">
+<header class="top" id="top">
   <div class="wrap">
-    <a class="logo" href="#"><span class="logo-mark">A</span>Anfitrión</a>
-    <nav class="nav">
+    <!-- LOGO: marcador de posición. Lo sustituirá Sebas; no tocar este bloque. -->
+    <a class="logo" href="#" aria-label="Anfitrión, inicio"><span class="logo-mark">A</span>Anfitrión</a>
+    <button class="menu-btn" id="menu-btn" aria-expanded="false" aria-controls="nav" aria-label="Abrir menú"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-list"/></svg></button>
+    <nav class="nav" id="nav" aria-label="Principal">
       <a href="#como-funciona">Cómo funciona</a>
       <a href="#precios">Precios</a>
       <a href="#preguntas">Preguntas</a>
@@ -24,187 +33,254 @@
   </div>
 </header>
 
-<main>
+<main id="contenido">
 <section class="hero">
   <div class="wrap">
     <div>
-      <span class="badge">Para casas rurales, hoteles pequeños y restaurantes</span>
+      <span class="badge"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-mountains"/></svg> Para casas rurales, hoteles pequeños y restaurantes</span>
       <h1>Tu negocio responde en WhatsApp sin riesgo de baneo</h1>
       <!-- Variante honesta propuesta (ver NOTAS.md): «Tu negocio atiende a quien te escribe por WhatsApp usando solo las herramientas oficiales de la app» -->
       <p class="lead">Usamos el saludo automático nativo de WhatsApp Business —es gratis y viene en la propia app— para enviar a cada persona a tu chat web. Ahí un asistente de inteligencia artificial responde con los datos de tu negocio.</p>
       <div class="hero-ctas">
-        <button class="btn btn-primary" data-open-signup>Prueba 7 días gratis</button>
+        <button class="btn btn-primary" data-open-signup>Prueba 7 días gratis <svg class="ico ico-arrow" aria-hidden="true" focusable="false"><use href="#i-arrow-right"/></svg></button>
         <a class="btn btn-ghost" href="#como-funciona">Ver cómo funciona</a>
       </div>
       <ul class="ticks">
-        <li>Sin automatizar WhatsApp ni usar programas no oficiales, y sin API de pago.</li>
-        <li>Lo configuras en minutos, a precio cerrado.</li>
-        <li>Pensado para guardar los datos en la Unión Europea.</li>
-        <li>El visitante ve siempre que habla con una inteligencia artificial (art. 50 del Reglamento de IA de la UE).</li>
+        <li><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-check-circle"/></svg><span>Sin automatizar WhatsApp ni usar programas no oficiales, y sin API de pago.</span></li>
+        <li><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-check-circle"/></svg><span>Lo configuras en minutos, a precio cerrado.</span></li>
+        <li><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-check-circle"/></svg><span>Pensado para guardar los datos en la Unión Europea.</span></li>
+        <li><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-check-circle"/></svg><span>El visitante ve siempre que habla con una inteligencia artificial (art. 50 del Reglamento de IA de la UE).</span></li>
       </ul>
     </div>
-    <div class="device" aria-hidden="true">
-      <div class="device-screen">
-        <div class="mock-head"><div class="mock-avatar">O</div><div><strong>Casa El Olivar</strong><small>Asistente virtual · responde al momento</small></div></div>
-        <div class="mock-ai">Estás hablando con un asistente de inteligencia artificial.</div>
-        <div class="mock-body">
-          <div class="mock-step">Llegaste desde el saludo de WhatsApp Business</div>
-          <div class="msg bot">¡Hola! Soy el asistente virtual de Casa El Olivar. ¿En qué te ayudo?</div>
-          <div class="msg user">¿Se admiten mascotas?</div>
-          <div class="msg bot">Sí, admitimos perros pequeños y medianos sin coste extra. Avísanos al reservar.</div>
-          <div class="msg user">¿A qué hora es la entrada?</div>
-          <div class="msg bot">La entrada es a partir de las 15:00 y la salida antes de las 12:00.</div>
+
+    <div class="stage" role="img" aria-label="Maqueta del producto: el saludo automático de WhatsApp Business envía un enlace y el cliente continúa en un chat web con el asistente de Casa El Olivar, un ejemplo.">
+      <div class="float greet" aria-hidden="true">
+        <div class="gh"><span class="gi"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-hand-waving"/></svg></span><div><strong>Mensaje de bienvenida</strong><small>WhatsApp Business · automático</small></div></div>
+        <p>Hola, gracias por escribir a Casa El Olivar. Abre este chat para atenderte ahora mismo (asistente de IA):</p>
+        <span class="chip-link"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-link"/></svg><span>demo.dominio/casa-el-olivar</span></span>
+      </div>
+      <div class="phone" aria-hidden="true">
+        <div class="screen">
+          <div class="status"><span>22:41</span><span>●●●</span></div>
+          <div class="m-head"><div class="m-av">O</div><div><strong>Casa El Olivar</strong><small><i></i>Asistente virtual · responde al momento</small></div></div>
+          <div class="m-ai"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-robot"/></svg> Estás hablando con un asistente de inteligencia artificial.</div>
+          <div class="m-body">
+            <div class="m-note">Llegaste desde el saludo de WhatsApp Business</div>
+            <div class="msg bot">¡Hola! Soy el asistente virtual de Casa El Olivar. ¿En qué te ayudo?</div>
+            <div class="msg user">¿Se admiten mascotas?</div>
+            <div class="msg bot">Sí, admitimos perros pequeños y medianos sin coste extra. Avísanos al reservar.<br><span class="tag">Dato de ejemplo</span></div>
+            <div class="msg user">¿A qué hora es la entrada?</div>
+            <div class="msg bot">La entrada es a partir de las 15:00 y la salida antes de las 12:00.</div>
+          </div>
+          <div class="m-input"><span>Escribe tu pregunta…</span><b><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-paper-plane-tilt"/></svg></b></div>
         </div>
       </div>
+      <div class="float away" aria-hidden="true"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-moon"/></svg><div><strong>Fuera de horario</strong><span>Recado guardado para mañana</span></div></div>
     </div>
   </div>
 </section>
 
-<section id="como-funciona" class="alt">
+<div class="sectors">
   <div class="wrap">
-    <div class="section-head">
+    <p>Configuraciones listas para:</p>
+    <ul class="sector-list">
+      <li><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-house"/></svg> Casas rurales</li>
+      <li><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-bed"/></svg> Hoteles</li>
+      <li><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-fork-knife"/></svg> Restaurantes</li>
+      <li><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-stethoscope"/></svg> Clínicas</li>
+      <li><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-scissors"/></svg> Peluquerías</li>
+      <li><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-wrench"/></svg> Talleres</li>
+    </ul>
+  </div>
+</div>
+
+<section id="como-funciona">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow">Cómo funciona</span>
       <h2>Tres pasos. El tercero ya lo hace el asistente.</h2>
       <p>No hace falta ser una agencia ni contratar la API de pago de WhatsApp.</p>
     </div>
     <div class="grid-3">
-      <div class="card"><div class="step-num">1</div><h3>Configuras tu asistente en unos minutos</h3><p>Eliges el sector, el tono, el nombre, el horario, las preguntas frecuentes y el color del chat. No hace falta saber de informática.</p></div>
-      <div class="card"><div class="step-num">2</div><h3>Activas el saludo nativo de WhatsApp Business</h3><p>Te dejamos el texto ya escrito, con el enlace a tu chat y un código QR. Lo pegas en el mensaje de saludo o de ausencia de la propia app, que es oficial y gratis.</p></div>
-      <div class="card"><div class="step-num">3</div><h3>Tus clientes hablan en tu chat web</h3><p>Pulsan el enlace y el asistente responde con los datos de tu negocio. Si no sabe algo, lo dice y ofrece dejar un recado. WhatsApp no se automatiza.</p></div>
+      <article class="card hover step reveal">
+        <div class="step-top"><span class="step-icon"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-sliders"/></svg></span><span class="step-num" aria-hidden="true">1</span></div>
+        <h3>Configuras tu asistente en unos minutos</h3>
+        <p>Eliges el sector, el tono, el nombre, el horario, las preguntas frecuentes y el color del chat. No hace falta saber de informática.</p>
+        <div class="mini" aria-hidden="true"><span class="p on">Casa rural</span><span class="p">Cercano</span><span class="p">09:00–20:00</span><span class="p">6 preguntas</span><span class="p">Terracota</span></div>
+      </article>
+      <article class="card hover step reveal">
+        <div class="step-top"><span class="step-icon"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-qr-code"/></svg></span><span class="step-num" aria-hidden="true">2</span></div>
+        <h3>Activas el saludo nativo de WhatsApp Business</h3>
+        <p>Te dejamos el texto ya escrito, con el enlace a tu chat y un código QR. Lo pegas en el mensaje de saludo o de ausencia de la propia app, que es oficial y gratis.</p>
+        <div class="mini" aria-hidden="true"><div class="mini-q"><svg class="ico"><use href="#i-qr-code"/></svg><span class="mini-text">Hola, gracias por escribir a Casa El Olivar…<br><span class="chip-link"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-link"/></svg><span>demo.dominio/casa-el-olivar</span></span></span></div></div>
+      </article>
+      <article class="card hover step reveal">
+        <div class="step-top"><span class="step-icon"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-chat-circle"/></svg></span><span class="step-num" aria-hidden="true">3</span></div>
+        <h3>Tus clientes hablan en tu chat web</h3>
+        <p>Pulsan el enlace y el asistente responde con los datos de tu negocio. Si no sabe algo, lo dice y ofrece dejar un recado. WhatsApp no se automatiza.</p>
+        <div class="mini" aria-hidden="true"><span class="mini-text"><strong>Cliente:</strong> ¿Hay chimenea?<br><strong>Asistente:</strong> Sí, con leña incluida en invierno. <span class="p">Dato de ejemplo</span></span></div>
+      </article>
     </div>
   </div>
 </section>
 
-<section id="precios">
+<section id="precios" class="alt">
   <div class="wrap">
-    <div class="section-head">
+    <div class="section-head reveal">
+      <span class="eyebrow">Precios</span>
       <h2>Precio cerrado. Sin cuota de alta de agencia.</h2>
       <p>Precios de lanzamiento. Sin permanencia: cancelas cuando quieras, desde tu cuenta.</p>
     </div>
     <div class="plans">
-      <div class="card plan">
+      <article class="card hover plan reveal">
         <h3>Prueba</h3>
+        <p class="for">Para ver tu asistente funcionando con tus datos.</p>
         <div class="price">0 € <small>7 días</small></div>
         <ul>
-          <li>Chat de demostración con tus datos</li>
-          <li>Enlace, código QR y texto del saludo</li>
-          <li>Sin tarjeta. Si no activas un plan, se acaba sola y no se cobra nada</li>
+          <li><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-check"/></svg><span>Chat de demostración con tus datos</span></li>
+          <li><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-check"/></svg><span>Enlace, código QR y texto del saludo</span></li>
+          <li><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-check"/></svg><span>Sin tarjeta. Si no activas un plan, se acaba sola y no se cobra nada</span></li>
         </ul>
-        <button class="btn btn-ghost" data-open-signup>Empezar la prueba</button>
-      </div>
-      <div class="card plan featured">
+        <button class="btn btn-ghost btn-block" data-open-signup>Empezar la prueba</button>
+      </article>
+      <article class="card hover plan featured reveal">
+        <span class="pop"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-sparkle"/></svg> Recomendado</span>
         <h3>Esencial</h3>
+        <p class="for">Para una casa rural, un taller, una clínica o una peluquería.</p>
         <div class="price">19 € <small>/mes + IVA</small></div>
         <ul>
-          <li>Para una casa rural, un taller, una clínica o una peluquería</li>
-          <li>Un negocio y su chat web, con tu nombre y tu color</li>
-          <li>Hasta 300 conversaciones al mes</li>
-          <li>Recados de clientes en tu panel</li>
-          <li>Aviso de IA y soporte por correo</li>
+          <li><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-check"/></svg><span>Un negocio y su chat web, con tu nombre y tu color</span></li>
+          <li><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-check"/></svg><span>Hasta 300 conversaciones al mes</span></li>
+          <li><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-check"/></svg><span>Recados de clientes en tu panel</span></li>
+          <li><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-check"/></svg><span>Aviso de IA y soporte por correo</span></li>
         </ul>
-        <button class="btn btn-primary" data-open-signup>Empezar la prueba de 7 días</button>
-      </div>
-      <div class="card plan">
+        <button class="btn btn-primary btn-block" data-open-signup>Empezar la prueba de 7 días <svg class="ico ico-arrow" aria-hidden="true" focusable="false"><use href="#i-arrow-right"/></svg></button>
+      </article>
+      <article class="card hover plan reveal">
         <h3>Hostelería</h3>
+        <p class="for">Para un hotel pequeño o un restaurante, sobre todo en temporada alta.</p>
         <div class="price">39 € <small>/mes + IVA</small></div>
         <ul>
-          <li>Para un hotel pequeño o un restaurante, sobre todo en temporada alta</li>
-          <li>Hasta 1.000 conversaciones al mes</li>
-          <li>Horario de temporada y respuestas también en inglés</li>
-          <li>Soporte preferente</li>
+          <li><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-check"/></svg><span>Hasta 1.000 conversaciones al mes</span></li>
+          <li><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-check"/></svg><span>Horario de temporada y respuestas también en inglés</span></li>
+          <li><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-check"/></svg><span>Soporte preferente</span></li>
         </ul>
-        <button class="btn btn-ghost" data-open-signup>Empezar la prueba de 7 días</button>
+        <button class="btn btn-ghost btn-block" data-open-signup>Empezar la prueba de 7 días</button>
+      </article>
+    </div>
+    <p class="plans-note"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-info"/></svg><span>¿Prefieres que te lo deje montado? Configuración hecha por nosotros, con tus textos y el saludo ya activado: <strong>79 € pago único</strong> (opcional). Precios en euros, sin IVA.</span></p>
+
+    <div class="compare-wrap reveal">
+      <h3>Compara los planes</h3>
+      <div class="table-scroll" role="region" aria-label="Comparativa de planes (desplazable)" tabindex="0">
+        <table class="matrix">
+          <caption class="sr-only">Comparativa de las funciones de cada plan</caption>
+          <thead><tr><th scope="col">Qué incluye</th><th scope="col">Prueba</th><th scope="col" class="feat">Esencial</th><th scope="col">Hostelería</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Precio</th><td>0 € · 7 días</td><td class="feat">19 €/mes</td><td>39 €/mes</td></tr>
+            <tr><th scope="row">Chat web con tu nombre y tu color</th><td><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-check"/></svg><span class="sr-only">Sí</span></td><td class="feat"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-check"/></svg><span class="sr-only">Sí</span></td><td><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-check"/></svg><span class="sr-only">Sí</span></td></tr>
+            <tr><th scope="row">Enlace, código QR y texto del saludo</th><td><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-check"/></svg><span class="sr-only">Sí</span></td><td class="feat"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-check"/></svg><span class="sr-only">Sí</span></td><td><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-check"/></svg><span class="sr-only">Sí</span></td></tr>
+            <tr><th scope="row">Aviso de que habla con una IA</th><td><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-check"/></svg><span class="sr-only">Sí</span></td><td class="feat"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-check"/></svg><span class="sr-only">Sí</span></td><td><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-check"/></svg><span class="sr-only">Sí</span></td></tr>
+            <tr><th scope="row">Conversaciones al mes</th><td>Demostración</td><td class="feat">Hasta 300</td><td>Hasta 1.000</td></tr>
+            <tr><th scope="row">Recados de clientes en tu panel</th><td><span class="no" aria-hidden="true">—</span><span class="sr-only">No</span></td><td class="feat"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-check"/></svg><span class="sr-only">Sí</span></td><td><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-check"/></svg><span class="sr-only">Sí</span></td></tr>
+            <tr><th scope="row">Horario de temporada</th><td><span class="no" aria-hidden="true">—</span><span class="sr-only">No</span></td><td class="feat"><span class="no" aria-hidden="true">—</span><span class="sr-only">No</span></td><td><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-check"/></svg><span class="sr-only">Sí</span></td></tr>
+            <tr><th scope="row">Respuestas también en inglés</th><td><span class="no" aria-hidden="true">—</span><span class="sr-only">No</span></td><td class="feat"><span class="no" aria-hidden="true">—</span><span class="sr-only">No</span></td><td><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-check"/></svg><span class="sr-only">Sí</span></td></tr>
+            <tr><th scope="row">Soporte</th><td><span class="no" aria-hidden="true">—</span><span class="sr-only">No incluido</span></td><td class="feat">Por correo</td><td>Preferente</td></tr>
+          </tbody>
+        </table>
       </div>
     </div>
-    <p class="note" style="margin-top:16px">¿Prefieres que te lo deje montado? Configuración hecha por nosotros, con tus textos y el saludo ya activado: 79 € pago único (opcional). Precios en euros, sin IVA.</p>
-    <div class="compare">
-      <strong>Por qué cuesta menos.</strong> Las agencias españolas que publican precio piden de 490 a 1.500 € de montaje más 49 a 97 € al mes, y las herramientas con IA para pymes van de 29 a 160 € al mes. Aquí no conectamos tu número a la API de pago: el asistente vive en tu chat web y WhatsApp solo entrega el saludo que tú pegas. Por eso el precio es más bajo y no hay mensajes de Meta que pagar.
-    </div>
+
+    <div class="compare reveal"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-scales"/></svg><div><strong>Por qué cuesta menos.</strong> Las agencias españolas que publican precio piden de 490 a 1.500 € de montaje más 49 a 97 € al mes, y las herramientas con IA para pymes van de 29 a 160 € al mes. Aquí no conectamos tu número a la API de pago: el asistente vive en tu chat web y WhatsApp solo entrega el saludo que tú pegas. Por eso el precio es más bajo y no hay mensajes de Meta que pagar.</div></div>
   </div>
 </section>
 
-<section class="alt">
+<section>
   <div class="wrap">
-    <div class="section-head">
+    <div class="section-head reveal">
+      <span class="eyebrow">Opiniones de ejemplo</span>
       <h2>Así se lo contarían, cuando haya clientes de verdad</h2>
       <p>Estos textos son <strong>ejemplos</strong>: no son testimonios reales ni corresponden a personas concretas.</p>
     </div>
     <div class="grid-3">
-      <figure class="card quote"><span class="badge badge-warn">Ejemplo · no es un testimonio real</span><p>«Me escriben por WhatsApp a deshora, sobre todo en temporada. Ahora el saludo les manda al chat y el asistente les dice cómo llegar, si hay chimenea y a qué hora es la entrada. Ya no contesto lo mismo veinte veces.»</p><figcaption class="who">Ejemplo: dueña de una casa rural en la Serranía</figcaption></figure>
-      <figure class="card quote"><span class="badge badge-warn">Ejemplo · no es un testimonio real</span><p>«Por las noches no puedo estar pendiente del teléfono. El cliente abre el chat, pregunta por el menú del día o por una mesa, y yo veo el recado cuando termino el servicio.»</p><figcaption class="who">Ejemplo: responsable de un restaurante en Ronda</figcaption></figure>
-      <figure class="card quote"><span class="badge badge-warn">Ejemplo · no es un testimonio real</span><p>«Lo configuré en un rato, pegué el texto en el saludo de WhatsApp Business y al día siguiente ya teníamos el chat con nuestro horario y las preguntas del desayuno.»</p><figcaption class="who">Ejemplo: recepcionista de un hotel pequeño</figcaption></figure>
+      <figure class="card quote reveal"><span class="badge badge-warn">Ejemplo · no es un testimonio real</span><svg class="ico qi" aria-hidden="true" focusable="false"><use href="#i-quotes"/></svg><p>«Me escriben por WhatsApp a deshora, sobre todo en temporada. Ahora el saludo les manda al chat y el asistente les dice cómo llegar, si hay chimenea y a qué hora es la entrada. Ya no contesto lo mismo veinte veces.»</p><figcaption class="who"><i aria-hidden="true"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-house"/></svg></i>Ejemplo: dueña de una casa rural en la Serranía</figcaption></figure>
+      <figure class="card quote reveal"><span class="badge badge-warn">Ejemplo · no es un testimonio real</span><svg class="ico qi" aria-hidden="true" focusable="false"><use href="#i-quotes"/></svg><p>«Por las noches no puedo estar pendiente del teléfono. El cliente abre el chat, pregunta por el menú del día o por una mesa, y yo veo el recado cuando termino el servicio.»</p><figcaption class="who"><i aria-hidden="true"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-fork-knife"/></svg></i>Ejemplo: responsable de un restaurante en Ronda</figcaption></figure>
+      <figure class="card quote reveal"><span class="badge badge-warn">Ejemplo · no es un testimonio real</span><svg class="ico qi" aria-hidden="true" focusable="false"><use href="#i-quotes"/></svg><p>«Lo configuré en un rato, pegué el texto en el saludo de WhatsApp Business y al día siguiente ya teníamos el chat con nuestro horario y las preguntas del desayuno.»</p><figcaption class="who"><i aria-hidden="true"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-bed"/></svg></i>Ejemplo: recepcionista de un hotel pequeño</figcaption></figure>
     </div>
   </div>
 </section>
 
-<section id="preguntas">
-  <div class="wrap">
-    <div class="section-head">
+<section id="preguntas" class="alt">
+  <div class="wrap faq-layout">
+    <div class="section-head reveal">
+      <span class="eyebrow">Preguntas frecuentes</span>
       <h2>Preguntas que te vas a hacer</h2>
       <p>Respuestas claras, sin letra pequeña escondida.</p>
     </div>
-    <div class="faq">
-      <details><summary>¿Me pueden bloquear el número de WhatsApp?</summary><p>Anfitrión no automatiza WhatsApp: solo usas el mensaje de saludo y el de ausencia que ya trae la app WhatsApp Business, que son funciones oficiales. El asistente trabaja en tu chat web. Lo que sí debes evitar, como cualquier negocio, es enviar mensajes masivos o no deseados: WhatsApp puede actuar si muchos usuarios te bloquean o te denuncian.</p></details>
-      <details><summary>¿Cuándo reciben mis clientes el enlace?</summary><p>WhatsApp Business envía el saludo la primera vez que alguien te escribe o cuando vuelve tras 14 días sin hablar contigo. El mensaje de ausencia, fuera de tu horario. Por eso también te damos un código QR y el enlace para tu web, Instagram o la recepción.</p></details>
-      <details><summary>¿Dónde se guardan los datos? ¿Cumplís el RGPD?</summary><p>El servicio está pensado para guardar los datos del negocio y las conversaciones en la Unión Europea, sin venderlos. El chat lleva un aviso de privacidad y, si hace falta, firmamos un acuerdo de tratamiento de datos.</p></details>
-      <details><summary>¿Qué pasa si el asistente no sabe algo?</summary><p>Lo dice con claridad y no se inventa la respuesta. Ofrece dejar un recado o volver en el horario de atención. Tú ves esos recados en tu panel.</p></details>
-      <details><summary>¿Puedo cancelar cuando quiera?</summary><p>Sí. Cancelas desde tu cuenta y el plan termina al final del mes en curso. La prueba de 7 días se acaba sola y no se cobra nada si no activas un plan.</p></details>
-      <details><summary>¿En qué idiomas responde?</summary><p>En español. En el plan Hostelería, también en inglés, pensado para el turismo.</p></details>
-      <details><summary>¿Necesito la API oficial de WhatsApp (Cloud API)?</summary><p>No. Evitas el alta en Meta, la verificación de empresa y el pago por mensaje. A cambio, la conversación con el asistente ocurre en tu chat web y no dentro de WhatsApp.</p></details>
-      <details><summary>¿El cliente sabe que habla con una inteligencia artificial?</summary><p>Sí. Lo dice el saludo de WhatsApp y lo repite el chat web, como pide el artículo 50 del Reglamento de IA de la UE. Nunca presentamos al asistente como si fuera una persona.</p></details>
+    <div class="faq reveal">
+      <details><summary>¿Me pueden bloquear el número de WhatsApp?<svg class="ico" aria-hidden="true" focusable="false"><use href="#i-caret-down"/></svg></summary><div class="ans"><p>Anfitrión no automatiza WhatsApp: solo usas el mensaje de saludo y el de ausencia que ya trae la app WhatsApp Business, que son funciones oficiales. El asistente trabaja en tu chat web. Lo que sí debes evitar, como cualquier negocio, es enviar mensajes masivos o no deseados: WhatsApp puede actuar si muchos usuarios te bloquean o te denuncian.</p></div></details>
+      <details><summary>¿Cuándo reciben mis clientes el enlace?<svg class="ico" aria-hidden="true" focusable="false"><use href="#i-caret-down"/></svg></summary><div class="ans"><p>WhatsApp Business envía el saludo la primera vez que alguien te escribe o cuando vuelve tras 14 días sin hablar contigo. El mensaje de ausencia, fuera de tu horario. Por eso también te damos un código QR y el enlace para tu web, Instagram o la recepción.</p></div></details>
+      <details><summary>¿Dónde se guardan los datos? ¿Cumplís el RGPD?<svg class="ico" aria-hidden="true" focusable="false"><use href="#i-caret-down"/></svg></summary><div class="ans"><p>El servicio está pensado para guardar los datos del negocio y las conversaciones en la Unión Europea, sin venderlos. El chat lleva un aviso de privacidad y, si hace falta, firmamos un acuerdo de tratamiento de datos.</p></div></details>
+      <details><summary>¿Qué pasa si el asistente no sabe algo?<svg class="ico" aria-hidden="true" focusable="false"><use href="#i-caret-down"/></svg></summary><div class="ans"><p>Lo dice con claridad y no se inventa la respuesta. Ofrece dejar un recado o volver en el horario de atención. Tú ves esos recados en tu panel.</p></div></details>
+      <details><summary>¿Puedo cancelar cuando quiera?<svg class="ico" aria-hidden="true" focusable="false"><use href="#i-caret-down"/></svg></summary><div class="ans"><p>Sí. Cancelas desde tu cuenta y el plan termina al final del mes en curso. La prueba de 7 días se acaba sola y no se cobra nada si no activas un plan.</p></div></details>
+      <details><summary>¿En qué idiomas responde?<svg class="ico" aria-hidden="true" focusable="false"><use href="#i-caret-down"/></svg></summary><div class="ans"><p>En español. En el plan Hostelería, también en inglés, pensado para el turismo.</p></div></details>
+      <details><summary>¿Necesito la API oficial de WhatsApp (Cloud API)?<svg class="ico" aria-hidden="true" focusable="false"><use href="#i-caret-down"/></svg></summary><div class="ans"><p>No. Evitas el alta en Meta, la verificación de empresa y el pago por mensaje. A cambio, la conversación con el asistente ocurre en tu chat web y no dentro de WhatsApp.</p></div></details>
+      <details><summary>¿El cliente sabe que habla con una inteligencia artificial?<svg class="ico" aria-hidden="true" focusable="false"><use href="#i-caret-down"/></svg></summary><div class="ans"><p>Sí. Lo dice el saludo de WhatsApp y lo repite el chat web, como pide el artículo 50 del Reglamento de IA de la UE. Nunca presentamos al asistente como si fuera una persona.</p></div></details>
     </div>
   </div>
 </section>
 
 <section class="final">
   <div class="wrap">
-    <h2>Prueba tu asistente 7 días, sin compromiso</h2>
-    <p>En unos minutos tienes un chat de demostración, un código QR y el texto listo para pegar en el saludo de WhatsApp Business.</p>
-    <button class="btn btn-primary" data-open-signup>Crear mi asistente</button>
-    <p class="small">Hecho en Ronda (Málaga) por Sebas Carrasco, para cualquier pyme de servicios de España. Sin API de pago.</p>
+    <div class="cta-card reveal">
+      <h2>Prueba tu asistente 7 días, sin compromiso</h2>
+      <p>En unos minutos tienes un chat de demostración, un código QR y el texto listo para pegar en el saludo de WhatsApp Business.</p>
+      <button class="btn btn-light" data-open-signup>Crear mi asistente <svg class="ico ico-arrow" aria-hidden="true" focusable="false"><use href="#i-arrow-right"/></svg></button>
+      <p class="small">Hecho en Ronda (Málaga) por Sebas Carrasco, para cualquier pyme de servicios de España. Sin API de pago.</p>
+    </div>
   </div>
 </section>
 </main>
 
 <footer>
-  <div class="wrap">© 2026 Sebas Carrasco · Anfitrión (nombre provisional) · Prototipo. WhatsApp es una marca de Meta Platforms; Anfitrión no está afiliado ni respaldado por Meta.</div>
+  <div class="wrap">
+    <div class="f-grid">
+      <div>
+        <a class="logo" href="#" aria-label="Anfitrión, inicio"><span class="logo-mark">A</span>Anfitrión</a>
+        <p class="about">Asistente virtual para pymes de servicios. Usa el saludo nativo de WhatsApp Business y un chat web propio.</p>
+      </div>
+      <nav aria-label="Producto"><h3>Producto</h3><ul>
+        <li><a href="#como-funciona">Cómo funciona</a></li><li><a href="#precios">Precios</a></li><li><a href="#preguntas">Preguntas frecuentes</a></li><li><a href="#" data-open-signup>Prueba gratis</a></li></ul></nav>
+      <nav aria-label="Legal"><h3>Legal</h3><ul>
+        <li><a href="#" aria-disabled="true">Aviso legal</a><span class="soon">pendiente</span></li>
+        <li><a href="#" aria-disabled="true">Política de privacidad</a><span class="soon">pendiente</span></li>
+        <li><a href="#" aria-disabled="true">Política de cookies</a><span class="soon">pendiente</span></li></ul></nav>
+      <div><h3>Contacto</h3><ul>
+        <li>Sebas Carrasco</li><li>Ronda, Málaga (España)</li><li><span class="soon" style="margin:0">correo de contacto pendiente</span></li></ul></div>
+    </div>
+    <div class="f-legal">
+      <p>© 2026 Sebas Carrasco · Anfitrión (nombre provisional) · Prototipo. WhatsApp es una marca de Meta Platforms; Anfitrión no está afiliado ni respaldado por Meta. Este prototipo no usa cookies: solo guarda tu configuración en el almacenamiento local de tu navegador.</p>
+    </div>
+  </div>
 </footer>
 
-<div class="modal" id="signup" role="dialog" aria-modal="true" aria-labelledby="signup-title">
-  <form class="card" id="signup-form" novalidate>
+<dialog class="modal" id="signup" aria-labelledby="signup-title">
+  <form class="card" id="signup-form" novalidate method="dialog">
     <h3 id="signup-title">Crea tu cuenta</h3>
     <p class="note">Registro simulado para el prototipo: tus datos solo se guardan en este navegador y la contraseña no se guarda.</p>
     <label for="su-email">Correo electrónico</label>
     <input type="email" id="su-email" autocomplete="email" required placeholder="tu@negocio.es">
     <label for="su-pass">Contraseña <span class="hint">(mínimo 8 caracteres)</span></label>
     <input type="password" id="su-pass" autocomplete="new-password" required minlength="8">
-    <label class="check"><input type="checkbox" id="su-privacy"> Acepto la política de privacidad y entiendo que el asistente es una inteligencia artificial.</label>
-    <div class="error" id="su-error"></div>
-    <div style="display:flex;gap:10px;justify-content:flex-end;margin-top:8px">
+    <label class="check" style="margin-top:16px"><input type="checkbox" id="su-privacy"> <span>Acepto la política de privacidad y entiendo que el asistente es una inteligencia artificial.</span></label>
+    <div class="error" id="su-error" role="alert"></div>
+    <div class="modal-actions">
       <button type="button" class="btn btn-ghost btn-small" data-close>Cancelar</button>
       <button type="submit" class="btn btn-primary btn-small">Crear cuenta y empezar</button>
     </div>
   </form>
-</div>
+</dialog>
 
-<script>
-(function(){
-  var modal=document.getElementById('signup');
-  document.querySelectorAll('[data-open-signup]').forEach(function(b){b.addEventListener('click',function(){
-    if(localStorage.getItem('anfitrion_user')){location.href='app.html';return;}
-    modal.classList.add('open');document.getElementById('su-email').focus();});});
-  modal.querySelector('[data-close]').addEventListener('click',function(){modal.classList.remove('open');});
-  modal.addEventListener('click',function(e){if(e.target===modal)modal.classList.remove('open');});
-  document.addEventListener('keydown',function(e){if(e.key==='Escape')modal.classList.remove('open');});
-  document.getElementById('signup-form').addEventListener('submit',function(e){
-    e.preventDefault();
-    var email=document.getElementById('su-email').value.trim(),pass=document.getElementById('su-pass').value,ok=document.getElementById('su-privacy').checked,err=document.getElementById('su-error');
-    if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){err.textContent='Escribe un correo válido.';return;}
-    if(pass.length<8){err.textContent='La contraseña necesita al menos 8 caracteres.';return;}
-    if(!ok){err.textContent='Tienes que aceptar la política de privacidad.';return;}
-    localStorage.setItem('anfitrion_user',JSON.stringify({email:email,created:new Date().toISOString()}));
-    location.href='app.html';
-  });
-})();
-</script>
+<script src="site.js" defer></script>
 </body>
 </html>

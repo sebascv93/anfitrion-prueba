@@ -7,23 +7,24 @@
   if(!/^[zj][A-Za-z0-9_-]+$/.test(tok)){fail();return;}
   ANF.readToken(tok).then(function(c){if(!c||!c.n)throw 0;cfg=c;start();}).catch(fail);
   function start(){
-  var color=ANF.validHex(cfg.c)?cfg.c:'#C45C26';
+  var color=ANF.validHex(cfg.c)?cfg.c:'#B4501D';
   document.documentElement.style.setProperty('--c',color);
   document.documentElement.style.setProperty('--ct',ANF.contrastText(color));
   document.title=cfg.n+' · Asistente virtual';
   var tone=ANF.TONES.filter(function(t){return t.id===cfg.t;})[0]||ANF.TONES[0];
   var open=ANF.isOpen(cfg.h);
   var faqs=(cfg.q||[]).slice();
-  app.innerHTML='<header><div class="av">'+esc(cfg.n.charAt(0).toUpperCase())+'</div><div><h1>'+esc(cfg.n)+'</h1><small><span class="dot"></span>Asistente virtual · '+(open?'en horario de atención':'fuera de horario')+'</small></div></header>'+
-    '<div class="ai">🤖 Estás hablando con un asistente de inteligencia artificial, no con una persona. No compartas datos sensibles.</div>'+
+  function ic(n){return '<svg class="ico" aria-hidden="true" focusable="false"><use href="#i-'+n+'"/></svg>';}
+  app.innerHTML='<header><div class="av" aria-hidden="true">'+esc(cfg.n.charAt(0).toUpperCase())+'</div><div><h1>'+esc(cfg.n)+'</h1><small><span class="dot"></span>Asistente virtual · '+(open?'en horario de atención':'fuera de horario')+'</small></div></header>'+
+    '<div class="ai">'+ic('robot')+'<span>Estás hablando con un asistente de inteligencia artificial, no con una persona. No compartas datos sensibles.</span></div>'+
     '<div class="demo">Chat de demostración creado con Anfitrión (prototipo).</div>'+
-    '<div id="log" aria-live="polite"></div><div class="chips" id="chips"></div>'+
-    '<form id="f"><input id="q" autocomplete="off" placeholder="Escribe tu pregunta…" aria-label="Tu mensaje" maxlength="300"><button class="send">Enviar</button></form>'+
-    '<footer>Datos de ejemplo marcados como tales · Hecho con Anfitrión</footer>';
+    '<div id="log" role="log" aria-live="polite" aria-label="Conversación"></div><div class="chips" id="chips"></div>'+
+    '<form id="f"><input id="q" autocomplete="off" placeholder="Escribe tu pregunta…" aria-label="Tu mensaje" maxlength="300"><button class="send" aria-label="Enviar">'+ic('paper-plane-tilt')+'</button></form>'+
+    '<footer>Las respuestas «dato de ejemplo» son provisionales · Hecho con Anfitrión</footer>';
   var log=document.getElementById('log');
   function add(cls,html){var d=document.createElement('div');d.className=cls;d.innerHTML=html;log.appendChild(d);log.scrollTop=log.scrollHeight;return d;}
   function bot(text,ex){
-    var t=add('typing','escribiendo…');
+    var t=add('typing','<i></i><i></i><i></i><span class="sr-only">Escribiendo…</span>');
     setTimeout(function(){t.remove();add('m b',esc(text)+(ex?'<br><span class="ex">Dato de ejemplo</span>':''));},450);
   }
   function hoursText(){return ANF.scheduleText(cfg.h);}
@@ -45,7 +46,7 @@
     return null;
   }
   function leadForm(){
-    var d=add('lead','<strong>Déjanos tu recado</strong><input id="ln" placeholder="Tu nombre" maxlength="60"><input id="lc" placeholder="Teléfono o correo" maxlength="80"><textarea id="lm" rows="2" placeholder="Tu mensaje" maxlength="300"></textarea><button type="button">Enviar recado</button>');
+    var d=add('lead','<strong>Déjanos tu recado</strong><input id="ln" aria-label="Tu nombre" placeholder="Tu nombre" maxlength="60"><input id="lc" aria-label="Teléfono o correo" placeholder="Teléfono o correo" maxlength="80"><textarea id="lm" aria-label="Tu mensaje" rows="2" placeholder="Tu mensaje" maxlength="300"></textarea><button type="button">Enviar recado</button>');
     d.querySelector('button').onclick=function(){
       var n=d.querySelector('#ln').value.trim(),c=d.querySelector('#lc').value.trim(),m=d.querySelector('#lm').value.trim();
       if(!n||!c){d.querySelector('button').textContent='Faltan nombre y contacto';return;}
@@ -66,7 +67,7 @@
   }
   // Bienvenida
   bot(tone.sample(cfg.n)+(cfg.f?' '+cfg.f:''));
-  if(!open)setTimeout(function(){add('notice','🌙 '+esc(closedNotice()));},500);
+  if(!open)setTimeout(function(){add('notice',ic('moon')+'<span>'+esc(closedNotice())+'</span>');},500);
   var chips=document.getElementById('chips');
   faqs.slice(0,4).concat([{q:'¿Cuál es vuestro horario?'},{q:'Dejar un recado'}]).forEach(function(f){
     var b=document.createElement('button');b.type='button';b.className='chip';b.textContent=f.q;
