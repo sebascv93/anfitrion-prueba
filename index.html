@@ -12,6 +12,7 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 rx=%228%22 fill=%22%23c45c26%22/%3E%3Ctext x=%2216%22 y=%2223%22 font-size=%2219%22 text-anchor=%22middle%22 fill=%22white%22 font-family=%22Georgia%22%3EA%3C/text%3E%3C/svg%3E">
 <link rel="stylesheet" href="base.css">
 <link rel="stylesheet" href="site.css">
+<link rel="stylesheet" href="slider.css">
 <script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
@@ -49,29 +50,89 @@
       </div>
     </div>
 
-    <div class="stage" role="img" aria-label="Maqueta del producto: el saludo automático de WhatsApp Business envía un enlace y el cliente continúa en un chat web con el asistente de Casa El Olivar, un ejemplo.">
+    <div class="stage" id="carrusel" role="group" aria-roledescription="carrusel" aria-label="Ejemplos por tipo de negocio">
       <div class="float greet" aria-hidden="true">
         <div class="gh"><span class="gi"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-hand-waving"/></svg></span><div><strong>Mensaje de bienvenida</strong><small>WhatsApp Business · automático</small></div></div>
-        <p>Hola, gracias por escribir a Casa El Olivar. Abre este chat para atenderte ahora mismo (asistente de IA):</p>
-        <span class="chip-link"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-link"/></svg><span>demo.dominio/casa-el-olivar</span></span>
+        <p>Hola, gracias por escribir a <span class="g-name">Casa El Olivar</span>. Abre este chat para atenderte ahora mismo (asistente de IA):</p>
+        <span class="chip-link"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-link"/></svg><span class="g-link">demo.dominio/casa-el-olivar</span></span>
       </div>
       <div class="phone" aria-hidden="true">
         <div class="screen">
+          <div class="slides">
+        <div class="slide" style="--acc:#7d360f" data-name="La Taberna del Puerto" data-link="demo.dominio/taberna-del-puerto" data-label="Restaurante, a las 23:00" data-sr="En un restaurante, a las once de la noche, un cliente pregunta por una mesa para el sábado y por el menú sin gluten, y el asistente responde al momento.">
+          <div class="status"><span>23:04</span><span>●●●</span></div>
+          <div class="m-head"><div class="m-av">T</div><div><strong>La Taberna del Puerto</strong><small><i></i>Asistente virtual · responde al momento</small></div></div>
+          <div class="m-ai"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-robot"/></svg> Estás hablando con un asistente de inteligencia artificial.</div>
+          <div class="m-body">
+            <div class="m-note">Llegaste desde el saludo de WhatsApp Business</div>
+            <div class="msg user">¿Tenéis mesa para 2 a las 22:30 el sábado?</div>
+            <div class="msg bot"><span class="mt">Sí, os guardamos mesa a las 22:30. La cocina cierra a las 23:30.</span><br><span class="tag">Dato de ejemplo</span></div>
+            <div class="msg user">¿Hay opciones sin gluten?</div>
+            <div class="msg bot"><span class="mt">Sí, los platos sin gluten van marcados en la carta. Avísanos al reservar.</span></div>
+          </div>
+        </div>
+        <div class="slide" style="--acc:#17304f" data-name="Casa El Olivar" data-link="demo.dominio/casa-el-olivar" data-label="Casa rural, mascotas y hora de entrada" data-sr="En una casa rural, a las diez y cuarenta de la noche, un cliente pregunta si se admiten mascotas y a qué hora es la entrada, y el asistente responde con los datos del negocio." data-static>
           <div class="status"><span>22:41</span><span>●●●</span></div>
           <div class="m-head"><div class="m-av">O</div><div><strong>Casa El Olivar</strong><small><i></i>Asistente virtual · responde al momento</small></div></div>
           <div class="m-ai"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-robot"/></svg> Estás hablando con un asistente de inteligencia artificial.</div>
           <div class="m-body">
             <div class="m-note">Llegaste desde el saludo de WhatsApp Business</div>
-            <div class="msg bot">¡Hola! Soy el asistente virtual de Casa El Olivar. ¿En qué te ayudo?</div>
             <div class="msg user">¿Se admiten mascotas?</div>
-            <div class="msg bot">Sí, admitimos perros pequeños y medianos sin coste extra. Avísanos al reservar.<br><span class="tag">Dato de ejemplo</span></div>
+            <div class="msg bot"><span class="mt">Sí, admitimos perros pequeños y medianos sin coste extra. Avísanos al reservar.</span><br><span class="tag">Dato de ejemplo</span></div>
             <div class="msg user">¿A qué hora es la entrada?</div>
-            <div class="msg bot">La entrada es a partir de las 15:00 y la salida antes de las 12:00.</div>
+            <div class="msg bot"><span class="mt">La entrada es a partir de las 15:00 y la salida antes de las 12:00.</span></div>
+          </div>
+        </div>
+        <div class="slide" style="--acc:#2f6b4f" data-name="Hostal Sierra" data-link="demo.dominio/hostal-sierra" data-label="Hostal, llegada tarde" data-sr="En un hostal, a las once y dieciocho de la noche, un huésped avisa de que llegará a las 23:30 y pregunta por el desayuno, y el asistente le indica cómo entrar y el horario.">
+          <div class="status"><span>23:18</span><span>●●●</span></div>
+          <div class="m-head"><div class="m-av">H</div><div><strong>Hostal Sierra</strong><small><i></i>Asistente virtual · responde al momento</small></div></div>
+          <div class="m-ai"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-robot"/></svg> Estás hablando con un asistente de inteligencia artificial.</div>
+          <div class="m-body">
+            <div class="m-note">Llegaste desde el saludo de WhatsApp Business</div>
+            <div class="msg user">Voy a llegar a las 23:30, ¿puedo entrar?</div>
+            <div class="msg bot"><span class="mt">Sí, hay entrada autónoma con código. Te lo enviamos al confirmar tu llegada.</span><br><span class="tag">Dato de ejemplo</span></div>
+            <div class="msg user">¿Y el desayuno?</div>
+            <div class="msg bot"><span class="mt">De 8:00 a 10:30 en el comedor.</span></div>
+          </div>
+        </div>
+        <div class="slide" style="--acc:#0e2036" data-name="Casa El Olivar" data-link="demo.dominio/casa-el-olivar" data-label="Del WhatsApp al chat web" data-sr="El cliente pulsa el enlace del saludo automático de WhatsApp Business y la conversación continúa en el chat web del negocio, con un aviso de que habla con una IA." data-hl="greet">
+          <div class="status"><span>22:55</span><span>●●●</span></div>
+          <div class="m-head"><div class="m-av">O</div><div><strong>Casa El Olivar</strong><small><i></i>Asistente virtual · responde al momento</small></div></div>
+          <div class="m-ai"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-robot"/></svg> Estás hablando con un asistente de inteligencia artificial.</div>
+          <div class="m-body">
+            <div class="m-note">Llegaste desde el saludo de WhatsApp Business</div>
+            <div class="msg user">Vengo del enlace de WhatsApp.</div>
+            <div class="msg bot"><span class="mt">¡Hola! Seguimos aquí, en el chat de Casa El Olivar. Soy un asistente de IA.</span></div>
+            <div class="msg user">¿Podéis atenderme ahora?</div>
+            <div class="msg bot"><span class="mt">Sí, ahora mismo. Con el nombre, el color y el horario de tu negocio.</span><br><span class="tag">Dato de ejemplo</span></div>
+          </div>
+        </div>
+        <div class="slide" style="--acc:#3f3a48" data-name="Hotel Mirador" data-link="demo.dominio/hotel-mirador" data-label="Recado para el día siguiente" data-sr="Fuera de horario, un cliente pide hueco para el día siguiente; el asistente le informa de que abren a las 9:00 y guarda su recado para la mañana." data-hl="away">
+          <div class="status"><span>23:47</span><span>●●●</span></div>
+          <div class="m-head"><div class="m-av">M</div><div><strong>Hotel Mirador</strong><small><i></i>Asistente virtual · responde al momento</small></div></div>
+          <div class="m-ai"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-robot"/></svg> Estás hablando con un asistente de inteligencia artificial.</div>
+          <div class="m-body">
+            <div class="m-note">Llegaste desde el saludo de WhatsApp Business</div>
+            <div class="msg user">¿Tenéis hueco para una visita mañana?</div>
+            <div class="msg bot"><span class="mt">Ahora estamos cerrados; abrimos mañana a las 9:00. ¿Te dejo recado?</span><br><span class="tag">Dato de ejemplo</span></div>
+            <div class="msg user">Sí, por favor.</div>
+            <div class="msg bot"><span class="mt">Recado guardado para mañana. Te contestamos a primera hora.</span></div>
+          </div>
+        </div>
           </div>
           <div class="m-input"><span>Escribe tu pregunta…</span><b><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-paper-plane-tilt"/></svg></b></div>
         </div>
       </div>
       <div class="float away" aria-hidden="true"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-moon"/></svg><div><strong>Fuera de horario</strong><span>Recado guardado para mañana</span></div></div>
+      <div class="car-ui">
+        <p class="car-label" id="car-label" aria-live="off" aria-atomic="true"><span class="car-vis">Ejemplo 2 de 5 · Casa rural, mascotas y hora de entrada</span><span class="sr-only"></span></p>
+        <div class="car-controls">
+          <button type="button" class="car-btn" id="car-prev" aria-label="Ejemplo anterior"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M15 5l-7 7 7 7"/></svg></button>
+          <div class="segs" role="group" aria-label="Elegir ejemplo"><button type="button" class="seg" data-i="0" aria-label="Ir al ejemplo 1: Restaurante, a las 23:00"><span class="seg-bar"><i></i></span></button><button type="button" class="seg" data-i="1" aria-label="Ir al ejemplo 2: Casa rural, mascotas y hora de entrada"><span class="seg-bar"><i></i></span></button><button type="button" class="seg" data-i="2" aria-label="Ir al ejemplo 3: Hostal, llegada tarde"><span class="seg-bar"><i></i></span></button><button type="button" class="seg" data-i="3" aria-label="Ir al ejemplo 4: Del WhatsApp al chat web"><span class="seg-bar"><i></i></span></button><button type="button" class="seg" data-i="4" aria-label="Ir al ejemplo 5: Recado para el día siguiente"><span class="seg-bar"><i></i></span></button></div>
+          <button type="button" class="car-btn" id="car-pause" aria-label="Pausar presentación"><svg class="i-pause" viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true" focusable="false"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg><svg class="i-play" viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true" focusable="false"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.5-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z"/></svg></button>
+          <button type="button" class="car-btn" id="car-next" aria-label="Ejemplo siguiente"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 5l7 7-7 7"/></svg></button>
+        </div>
+      </div>
     </div>
   </div>
 </section>
@@ -303,5 +364,6 @@
 </dialog>
 
 <script src="site.js" defer></script>
+<script src="slider.js" defer></script>
 </body>
 </html>

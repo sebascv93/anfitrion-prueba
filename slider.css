@@ -1,0 +1,64 @@
+/* Slider del hero: el teléfono hace de escenario con 5 conversaciones (CSS + JS propio, sin librerías) */
+.stage{min-height:0;padding-bottom:0}
+.screen{min-height:560px}
+.slides{flex:1;display:grid;position:relative;overflow:hidden}
+.slide{grid-area:1/1;display:flex;flex-direction:column;min-width:0;opacity:0;visibility:hidden;pointer-events:none;transition:opacity .35s ease,visibility 0s linear .35s;--acc:var(--night)}
+.slide.on{opacity:1;visibility:visible;transition:opacity .35s ease,visibility 0s}
+.slide .status,.slide .m-head{background:var(--acc)}
+.slide .msg.user{background:var(--acc)}
+.slide .m-body{overflow:hidden}
+.slide.drag{transition:none}
+.slide.settle{transition:transform .25s cubic-bezier(.2,.8,.2,1),opacity .25s ease}
+/* sin JS: solo la diapositiva de Casa El Olivar, estática */
+html:not(.js) .slide:not([data-static]){display:none}
+html:not(.js) .slide[data-static]{opacity:1;visibility:visible}
+html:not(.js) .car-ui{display:none}
+
+/* Mensajes que se escriben solos */
+.js .slide .msg,.js .slide .m-note{opacity:0;transform:translateY(8px);transition:opacity .28s ease,transform .28s ease}
+.js .slide .m-note{opacity:1;transform:none}
+.js .slide .msg.show{opacity:1;transform:none}
+.js .slide .msg.bot .w{opacity:0;transition:opacity .18s ease}
+.js .slide .msg.bot .w.show{opacity:1}
+.js .slide .msg.bot .tag{opacity:0;transition:opacity .25s ease}
+.js .slide .msg.bot.done .tag{opacity:1}
+.stage.rm .slide .msg,.stage.rm .slide .msg.bot .w,.stage.rm .slide .msg.bot .tag{opacity:1!important;transform:none!important}
+.typing{display:none;height:31px;box-sizing:border-box;margin-bottom:-40px;align-self:flex-start;gap:5px;align-items:center;background:var(--surface);border:1px solid var(--line);box-shadow:var(--shadow-1);border-radius:14px;padding:0 14px}
+.typing.on{display:inline-flex}
+.typing i{width:6px;height:6px;border-radius:50%;background:var(--muted);animation:typ 1s ease-in-out infinite}
+.typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}
+@keyframes typ{0%,60%,100%{transform:translateY(0);opacity:.45}30%{transform:translateY(-4px);opacity:1}}
+
+/* Tarjetas flotantes: cambian con el negocio y se adelantan en las diapositivas 4 y 5 */
+.greet,.away{transition:box-shadow .35s ease,opacity .35s ease}
+.g-name,.g-link{transition:opacity .17s ease}
+.swapping .g-name,.swapping .g-link{opacity:0}
+.stage[data-hl="greet"] .greet{box-shadow:0 0 0 2px var(--brand),var(--shadow-3)}
+.stage[data-hl="away"] .away{box-shadow:0 0 0 2px var(--brand),var(--shadow-3)}
+.stage[data-hl="greet"] .away,.stage[data-hl="away"] .greet{opacity:.72}
+
+/* Controles */
+.car-ui{width:min(100%,312px);margin:18px 0 0 auto;display:grid;gap:10px}
+.car-label{margin:0;min-height:2.7em;font-size:var(--fs-sm);font-weight:600;color:var(--ink);line-height:1.35;text-align:center}
+.car-label .car-vis{display:block;transition:opacity .35s ease,transform .35s ease,filter .35s ease}
+.car-label.out .car-vis{opacity:0;transform:translateY(8px);filter:blur(3px)}
+.car-controls{display:flex;align-items:center;gap:8px}
+.car-btn{flex:none;width:36px;height:36px;border-radius:50%;border:1px solid var(--line-2);background:var(--surface);color:var(--ink);display:grid;place-items:center;cursor:pointer;transition:background .15s,border-color .15s}
+.car-btn:hover{background:var(--brand-soft);border-color:var(--brand)}
+.car-btn .i-play{display:none}
+.car-btn.paused .i-play{display:block}.car-btn.paused .i-pause{display:none}
+.segs{flex:1;display:flex;gap:6px;min-width:0}
+.seg{flex:1;height:28px;padding:0;border:0;background:transparent;cursor:pointer;display:grid;align-items:center;min-width:0}
+.seg-bar{display:block;height:4px;border-radius:4px;background:var(--line-2);overflow:hidden}
+.seg-bar i{display:block;height:100%;background:#B4501D;transform:scaleX(0);transform-origin:left}
+.seg.done .seg-bar i{transform:scaleX(1)}
+.seg[aria-current="true"] .seg-bar{height:6px}
+.stage.rm .seg[aria-current="true"] .seg-bar i{transform:scaleX(1)}
+.stage.rm #car-pause{display:none}
+@media (max-width:620px){
+  .car-ui{margin-inline:auto}
+  .away{position:relative;left:auto;right:auto;bottom:auto;margin:14px auto 0;max-width:300px;width:fit-content;display:flex}
+  .stage{display:flex;flex-direction:column}
+  .stage .greet{order:0}.stage .phone{order:1}.stage .away{order:2;align-self:center}.stage .car-ui{order:3}
+}
+.phone{touch-action:pan-y}
