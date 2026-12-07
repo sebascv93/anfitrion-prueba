@@ -13,6 +13,7 @@ section{padding:var(--s9) 0;position:relative}
 .hero::after{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(22,20,27,.11) 1px,transparent 1px);background-size:26px 26px;-webkit-mask-image:linear-gradient(to bottom,#000 0,transparent 75%);mask-image:linear-gradient(to bottom,#000 0,transparent 75%);pointer-events:none;opacity:.55}
 .hero .wrap{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.95fr);gap:clamp(32px,4vw,56px);align-items:center}
 .hero h1{margin:var(--s4) 0 var(--s5)}
+.hero .subtitular{font-family:var(--font-display);font-size:clamp(1.15rem,1rem + 1.1vw,1.55rem);font-weight:650;letter-spacing:-.02em;line-height:1.25;color:var(--ink);margin:0 0 var(--s4);max-width:22em}
 .hero .lead{font-size:1.125rem;line-height:1.55;color:var(--ink-2);max-width:34em;margin-bottom:var(--s6)}
 .hero-ctas{display:flex;flex-wrap:wrap;gap:var(--s3);margin-bottom:var(--s6)}
 .ticks{list-style:none;padding:0;margin:0;display:grid;gap:var(--s3);font-size:var(--fs-sm);color:var(--ink-2);max-width:34em}
@@ -194,3 +195,34 @@ dialog .card h3{margin-bottom:var(--s2)}
   .nav .btn{margin-top:var(--s4)}
   .section-head{margin-bottom:var(--s6)}
 }
+
+
+/* Subcabecero: banda de apoyo, distinta del hero y del artículo */
+.subcabecero{background:var(--night);color:#fff;padding:clamp(48px,7vw,96px) 0;position:relative;overflow:hidden}
+.subcabecero::after{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.12) 1px,transparent 1px);background-size:24px 24px;-webkit-mask-image:linear-gradient(to bottom,#000 20%,transparent 90%);mask-image:linear-gradient(to bottom,#000 20%,transparent 90%);opacity:.45;pointer-events:none}
+.subcabecero .wrap{position:relative;z-index:1;display:grid;gap:var(--s7)}
+.subcabecero .eyebrow{color:#e9c27a}
+.subcabecero h2{color:#fff;max-width:16em;margin-bottom:var(--s4)}
+.subcabecero p{color:#d6dfeb;font-size:var(--fs-lg);max-width:36em;margin:0}
+.subcabecero .sector-list li{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.16);color:#f3efe8}
+.subcabecero .sector-list li:hover{border-color:#e9c27a;transform:translateY(-2px)}
+.subcabecero .sector-list .ico{color:#e9c27a}
+
+/* Artículo de venta */
+.articulo{background:var(--surface);border-block:1px solid var(--line);padding:clamp(56px,8vw,112px) 0}
+.articulo-grid{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(32px,6vw,80px);align-items:start}
+.articulo .section-head{margin:0;position:sticky;top:110px}
+.articulo-cuerpo{font-size:1.125rem;line-height:1.7;color:var(--ink-2);max-width:40em}
+.articulo-cuerpo p{margin:0 0 1.15em}
+.articulo-cuerpo p:last-child{margin-bottom:0}
+@media (max-width:900px){
+  .articulo-grid{grid-template-columns:1fr;gap:var(--s6)}
+  .articulo .section-head{position:static}
+}
+
+/* Cómo funciona + ventajas, bloque propio */
+.como-funciona{background:var(--paper)}
+.ticks-block{list-style:none;padding:0;margin:var(--s8) 0 0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--s4) var(--s6);font-size:var(--fs-sm);color:var(--ink-2);max-width:none}
+.ticks-block li{display:flex;gap:.7em;align-items:flex-start;background:var(--surface);border:1px solid var(--line);border-radius:var(--r-md);padding:14px 16px;box-shadow:var(--shadow-1)}
+.ticks-block .ico{color:var(--brand);margin-top:.12em;width:1.2em;height:1.2em;flex:none}
+@media (max-width:700px){.ticks-block{grid-template-columns:1fr}}
